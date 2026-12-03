@@ -3,253 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KITE · Spec Sheet · AtumX</title>
+<title>KITE · AtumX</title>
 <meta name="description" content="KITE is a 75 g STEM drone kit from AtumX. Assemble it, code the WINGZ flight controller with blocks or Python, practise in a simulator, then fly.">
-<meta name="theme-color" content="#0a0b0c">
+<meta name="theme-color" content="#f96a06">
 <meta name="color-scheme" content="light dark">
-<script>
-(function(){var d=document.documentElement;d.classList.replace('no-js','js');
-var t=null;try{t=localStorage.getItem('kite-theme-spec')}catch(e){}
-if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-d.dataset.theme=t;})();
-</script>
+<script>(function(){var d=document.documentElement;d.classList.replace('no-js','js');var t=null;try{t=localStorage.getItem('kite-theme-maximal')}catch(e){}if(!t)t='light';d.dataset.theme=t;})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 /*
-  KITE / Spec Sheet
-  Laid out like a well-made product datasheet: one grotesque (Schibsted
-  Grotesk) with tabular figures, a cool white page, hairline rules only where
-  they separate data. Each section heading holds its place on the left while
-  the content scrolls past on the right. The hero KITE is outlined so the
-  drone reads in front of it.
+  KITE / Maximal
+  Loud on purpose, built from the kit's own world: the drone's orange and black,
+  and the yellow, red and brown track stripes the WINGZ robot lineup is photographed
+  on. Bowlby One for the shouting, Atkinson Hyperlegible (made for young readers)
+  for the reading. Every scene floods the screen with one of those colours.
 */
 :root{
-  --paper:#f5f6f8;--paper-2:#eaecef;--ink:#0d1117;--body:#394150;--muted:#5a6271;
-  --line:rgba(13,17,23,.12);--orange:#f96a06;--r:8px;
-  --field:#fff;--field-line:rgba(13,17,23,.22);--ink-hover:#000;
-  --word:#b9bfc8;--pad:clamp(20px,4vw,56px);--max:1360px;--ease:cubic-bezier(.2,.7,.1,1);
+  --bg:#ffffff;--paper:#ffffff;--ink:#000000;--body:#1f1f1f;--muted:#4a4a4a;
+  --orange:#f96a06;--yellow:#f6c33b;--red:#e2442b;--brown:#6d3b1d;
+  --panel:#ffffff;--field:#ffffff;--field-line:#000;
+  --r:14px;--pad:clamp(18px,3.5vw,56px);--max:1440px;--ease:cubic-bezier(.3,1.4,.4,1);--out:cubic-bezier(.2,.7,.1,1);
+  --D:'Bowlby One',Impact,sans-serif;
 }
-[data-theme=dark]{
-  --paper:#0c0f13;--paper-2:#151a20;--ink:#edf0f4;--body:#b2b9c4;--muted:#89929f;
-  --line:rgba(237,240,244,.12);--field:#10141a;--field-line:rgba(237,240,244,.22);--ink-hover:#fff;
-  --word:#2d343e;color-scheme:dark;
-}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .4s,color .4s}
-.logo{font-weight:900;font-size:21px;letter-spacing:-.02em;line-height:1}
-.logo b{color:var(--orange);font-weight:900}
-.links{display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--body)}
-.links a{padding:10px 0}
-@media (hover:hover){.links a:hover{color:var(--ink)}}
-.links .free{color:var(--ink)}
-.links .free span{margin-left:6px;font-size:12px;font-weight:600;color:var(--muted)}
-.nav.solid{box-shadow:0 1px 0 var(--line)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:16px;border:0;cursor:pointer;touch-action:manipulation;transition:background-color .2s,transform .2s var(--ease)}
-.btn svg{width:16px;height:16px;transition:transform .25s var(--ease)}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--field-line)}
-@media (hover:hover){.btn:hover{background:var(--ink-hover)}.btn:hover svg{transform:translateX(3px)}.btn.alt:hover{background:var(--paper-2)}}
-.btn:active{transform:scale(.97)}
-.btn.go{background:var(--orange);color:#0d1117}
-@media (hover:hover){.btn.go:hover{background:#ff7d1f}}
-.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+[data-theme=dark]{--bg:#000;--paper:#0d0d0d;--ink:#fff;--body:#e6e6e6;--muted:#b9b9b9;--panel:#0d0d0d;--field:#0d0d0d;--field-line:#fff;color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.D{font-family:var(--D);font-weight:400;line-height:.86;letter-spacing:-.01em}
+.logo{font-family:var(--D);font-size:24px;line-height:1}
+.logo b{color:var(--orange);font-weight:400}
+.links{font-weight:700}
+.links a span{background:var(--yellow);color:#000;padding:1px 7px;border-radius:999px;font-size:13px}
+.nav{color:#000}
+.nav:not(.solid) .logo b{color:#fff}
+.nav.solid{background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;background:#000;color:#fff;font:700 18px/1 'Atkinson Hyperlegible',sans-serif;border:3px solid #000;cursor:pointer;touch-action:manipulation;box-shadow:4px 4px 0 #000;transition:transform .15s var(--out),box-shadow .15s var(--out)}
+.btn.alt{background:#fff;color:#000}
+.btn.hot{background:var(--orange);color:#000}
+@media (hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}.theme:hover{background:rgba(0,0,0,.08)}}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.nav .btn{min-height:42px;font-size:15px;box-shadow:3px 3px 0 #000;border-width:2.5px}
 
-.count b{font-weight:800;font-size:clamp(72px,12vw,190px);line-height:.85;letter-spacing:-.05em}
+/* loader: the count, flooding through the colours */
+#loader{background:var(--orange);color:#000;transition:opacity .5s,background-color .25s}
+.count{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.count b{display:block;font-family:var(--D);font-weight:400;font-size:clamp(140px,30vw,420px);line-height:.8;font-variant-numeric:tabular-nums}
+.count span{display:block;font-weight:700;font-size:18px;margin-top:18px}
 
-/* hero: outlined KITE, a ruled spec strip */
-.word{font-weight:900;font-size:min(25vw,44vh);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:max(1.5px,.009em) var(--word)}
-.hero-copy .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:22px 48px}
-.hero-copy .lead strong{display:block;font-size:clamp(26px,2.4vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
-.hero-copy .lead p{color:var(--body);font-size:16px;line-height:1.5;max-width:52ch}
-.hero-copy .ctas{display:flex;gap:10px;flex-wrap:wrap}
-.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);order:3}
-.facts div{display:flex;flex-direction:column-reverse;gap:2px;padding:14px 0 0 16px;box-shadow:inset 1px 0 0 var(--line)}
-.facts div:first-child{padding-left:0;box-shadow:none}
-.facts dt{font-size:13px;color:var(--muted)}
-.facts dd{font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.02em}
-.tbl dd,.count b{font-variant-numeric:tabular-nums}   /* only where numbers line up; in this face tnum also spaces out punctuation */
+/* the show */
+#show{position:relative;height:820vh}
+.no-js #show{height:auto}
+.stage{background:var(--orange);transition:color .3s}
+.back,.front{position:absolute;inset:0;pointer-events:none}
+.back{z-index:0}
+#gl{z-index:1;opacity:0;transition:opacity .6s}
+#gl.on{opacity:1}
+.front{z-index:2}
+.front a,.front button{pointer-events:auto}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.scene.live{visibility:visible}
+.giant{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:var(--D);line-height:.82;letter-spacing:-.015em;white-space:nowrap}
+.kite-word{top:50%;transform:translateY(-54%);font-size:min(31vw,62vh);color:#000}
+.kite-word .shadow{position:absolute;inset:0;color:transparent;-webkit-text-stroke:3px #fff;transform:translate(.035em,.035em);z-index:-1}
+.say{top:14vh;font-size:min(9.4vw,15vh)}
+.sticker{position:absolute;display:grid;place-items:center;text-align:center;font-family:var(--D);line-height:.9;border:3px solid #000;box-shadow:5px 5px 0 #000}
+.st-a{left:7%;top:20%;width:150px;height:150px;border-radius:50%;background:var(--yellow);font-size:44px;transform:rotate(-12deg)}
+.st-a small{display:block;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;font-size:15px;line-height:1.2}
+.st-b{right:8%;top:17%;padding:12px 20px;border-radius:999px;background:#000;color:#fff;font-size:30px;transform:rotate(7deg)}
+.st-c{right:11%;top:62%;padding:12px 18px;border-radius:12px;background:#fff;font-size:26px;transform:rotate(-5deg)}
+.st-c small,.st-d small{display:block;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;font-size:14px}
+.st-d{left:10%;top:64%;padding:12px 18px;border-radius:12px;background:var(--red);color:#fff;font-size:26px;transform:rotate(6deg)}
+.intro-card{position:absolute;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);width:min(720px,calc(100vw - 2*var(--pad)));display:grid;grid-template-columns:auto 1fr;gap:14px 26px;align-items:start;padding:20px 22px 20px 26px;background:#fff;color:#000;border:3px solid #000;border-radius:var(--r);box-shadow:6px 6px 0 #000}
+.intro-card strong{font-family:var(--D);font-weight:400;font-size:32px;line-height:.95}
+.intro-card p{font-size:16px;line-height:1.4}
+.intro-card .ctas{grid-column:2;display:flex;flex-wrap:wrap;gap:10px}
+.copy{position:absolute;width:min(440px,calc(100vw - 2*var(--pad)));padding:22px 24px;border:3px solid #000;border-radius:var(--r);box-shadow:6px 6px 0 #000;background:#fff;color:#000;font-size:18px}
+.copy .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.c-b{left:var(--pad);bottom:8vh;transform:rotate(-1.5deg)}
+.c-c{right:var(--pad);bottom:9vh;transform:rotate(1.2deg)}
+.c-d{left:var(--pad);bottom:8vh;transform:rotate(-1deg)}
+.tag-l{position:absolute;left:0;top:0;padding:7px 14px;border:2.5px solid #000;border-radius:999px;background:#fff;color:#000;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:3px 3px 0 #000;opacity:0;will-change:transform}
+.js .s-a .sticker{transform:scale(0) rotate(-40deg);transition:transform .7s var(--ease)}
+.js.ready .s-a .st-a{transform:rotate(-12deg);transition-delay:.5s}
+.js.ready .s-a .st-b{transform:rotate(7deg);transition-delay:.62s}
+.js.ready .s-a .st-c{transform:rotate(-5deg);transition-delay:.74s}
+.js.ready .s-a .st-d{transform:rotate(6deg);transition-delay:.86s}
+.no-js .scene{position:relative;opacity:1;visibility:visible;min-height:100vh}
 
-.panel h2{font-weight:800;font-size:clamp(38px,4.6vw,64px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
-.panel h2 .soft{color:var(--muted)}
-.panel p{color:var(--body);text-wrap:pretty}
-.panel .parts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.panel .parts li{font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
-.panel .parts li:nth-child(odd){padding-right:12px}
-.lab{border-radius:999px}
-
-/* sections: heading holds on the left, content scrolls on the right */
-.sec{padding:clamp(88px,11vw,150px) 0}
-.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start}
-.side{position:sticky;top:104px}
-.h2{font-weight:800;font-size:clamp(34px,3.6vw,52px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-.features .rows{display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)}
-.row{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,3vw,48px);align-items:center}
-.row.flip{grid-template-columns:7fr 5fr}
-.row.flip .txt{order:2}
-.row h3{font-weight:700;font-size:clamp(22px,1.9vw,28px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px;text-wrap:balance}
-.row p{color:var(--body);font-size:16px;text-wrap:pretty}
-.shot{border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(13,17,23,.06),0 14px 34px -14px rgba(13,17,23,.22)}
-.shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px oklch(0 0 0 / .1);pointer-events:none}
-
-.specs .split+.split{margin-top:clamp(56px,7vw,96px)}
-.tbl{border-top:1px solid var(--ink)}
-.tbl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
-.tbl dt{color:var(--muted)}
-.tbl dd{font-weight:500}
-.tbl.box div{grid-template-columns:minmax(0,1fr) auto}
-.tbl.box dt{color:var(--ink)}
-.tbl.box dd{font-weight:700}
-
-.price .buy{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);padding:clamp(28px,3.5vw,48px);border-radius:16px;background:var(--paper-2)}
-.price .amt{font-weight:800;font-size:clamp(64px,7.5vw,120px);line-height:.9;letter-spacing:-.05em}
-.price .amt small{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:18px;max-width:22ch}
-.price h3{font-size:16px;font-weight:700;margin-bottom:12px}
-.checks{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
-.checks li{display:grid;grid-template-columns:20px 1fr;gap:10px;color:var(--body);font-size:16px;line-height:1.45}
-.checks li::before{content:"";width:16px;height:16px;margin-top:3px;background:var(--orange);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-
-.demo .side p{color:var(--body);max-width:40ch;margin-top:20px}
-.demo .points{margin-top:28px;border-top:1px solid var(--line)}
-.demo .points li{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
-.demo .points b{font-weight:600}
-.demo .points span{color:var(--body)}
-.seg{border-radius:999px}
-.seg button{border-radius:999px}
-
-/* floating buy bar */
-.buybar{position:fixed;left:50%;bottom:18px;z-index:15;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.2),0 18px 40px -16px rgba(0,0,0,.45);transform:translate(-50%,calc(100% + 30px));transition:transform .45s var(--ease)}
-.buybar.on{transform:translate(-50%,0)}
-.buybar .nm{font-size:15px;font-weight:500;opacity:.75;white-space:nowrap}
-.buybar .pr{font-weight:800;font-size:18px;letter-spacing:-.02em}
-.buybar .btn{min-height:42px;white-space:nowrap}
-
-footer .top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:48px;border-top:1px solid var(--line)}
-footer .brand p{color:var(--body);max-width:30ch;margin-top:16px}
-footer h2{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:14px}
+/* sections */
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.h2{font-family:var(--D);font-weight:400;font-size:clamp(56px,8.6vw,150px);line-height:.86;letter-spacing:-.015em;text-wrap:balance}
+.features{background:var(--paper)}
+.collage{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px);margin-top:clamp(48px,6vw,80px)}
+.cl{position:relative}
+.cl .shot{border:4px solid #000;border-radius:16px;overflow:hidden;background:#fff}
+.cl .shot img{width:100%}
+.cl:nth-child(1){grid-column:1/9;transform:rotate(-1.6deg)}
+.cl:nth-child(1) .shot{box-shadow:14px 14px 0 var(--yellow),14px 14px 0 3px #000}
+.cl:nth-child(2){grid-column:7/13;margin-top:-8%;transform:rotate(2deg)}
+.cl:nth-child(2) .shot{box-shadow:-14px 14px 0 var(--red),-14px 14px 0 3px #000}
+.cl:nth-child(3){grid-column:2/8;margin-top:-4%;transform:rotate(-1deg)}
+.cl:nth-child(3) .shot{box-shadow:14px 14px 0 var(--orange),14px 14px 0 3px #000}
+.cl .note{position:relative;z-index:1;width:min(420px,92%);margin:-36px 0 0 22px;padding:16px 20px;border:3px solid #000;border-radius:12px;background:#fff;color:#000;box-shadow:5px 5px 0 #000}
+.cl:nth-child(2) .note{margin-left:auto;margin-right:22px}
+.cl h3{font-family:var(--D);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:.95;margin-bottom:8px}
+.cl p{font-size:17px;line-height:1.45}
+/* specs as a wall of tiles */
+.wall{background:#000;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(150px,auto);gap:14px;margin-top:clamp(40px,5vw,64px)}
+.tile{border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#000;border:3px solid #000}
+.tile b{font-family:var(--D);font-weight:400;font-size:clamp(44px,5vw,80px);line-height:.85;font-variant-numeric:tabular-nums}
+.tile span{font-weight:700;font-size:17px}
+.t1{grid-column:span 2;background:var(--orange)}.t2{grid-column:span 2;background:var(--yellow)}.t3{grid-column:span 2;background:#fff}
+.t4{grid-column:span 3;background:var(--red);color:#fff}.t5{grid-column:span 3;background:#fff}
+.t6{grid-column:span 2;background:var(--yellow)}
+.list{grid-column:span 4;grid-row:span 2;background:#fff;color:#000}
+.list h3,.t6 h3{font-family:var(--D);font-weight:400;font-size:32px;line-height:.95;margin-bottom:14px}
+.tbl div{display:flex;justify-content:space-between;gap:18px;padding:7px 0;border-bottom:2px dashed rgba(0,0,0,.25);font-size:16px}
+.tbl dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.speclist{grid-column:span 6;background:var(--brown);color:#fff}
+.speclist h3{font-family:var(--D);font-weight:400;font-size:32px;line-height:.95;margin-bottom:14px}
+.speclist .tbl{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.speclist .tbl div{border-bottom-color:rgba(255,255,255,.3)}
+/* price: one big burst */
+.price{background:var(--orange);color:#000;overflow:hidden}
+.price .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.burst{position:relative;aspect-ratio:1;display:grid;place-items:center;max-width:560px;width:100%}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst .amt{position:relative;font-family:var(--D);font-size:clamp(52px,6.2vw,100px);line-height:.85;text-align:center;font-variant-numeric:tabular-nums;transform:rotate(-6deg)}
+.burst .amt small{display:block;font-family:'Atkinson Hyperlegible',sans-serif;font-size:17px;font-weight:700;margin-top:10px}
+.price ul{display:flex;flex-direction:column;gap:10px;margin:24px 0 30px}
+.price li{display:flex;gap:12px;align-items:baseline;font-weight:700;font-size:19px}
+.price li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:#000;transform:translateY(1px)}
+.demo{background:var(--yellow);color:#000}
+.demo .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,100px);align-items:start}
+.demo .intro p{max-width:40ch;margin-top:22px}
+.points{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.points li{display:grid;grid-template-columns:9.5em 1fr;gap:12px}
+.points b{font-weight:700}
+form{padding:clamp(22px,3vw,36px);border:3px solid #000;border-radius:20px;background:#fff;color:#000;box-shadow:10px 10px 0 #000}
+.fld input,.fld textarea{border-width:2.5px;border-color:#000;background:#fff;color:#000}
+.seg{background:#f1f1f1}
+.seg button{color:#333}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+footer{background:#000;color:#fff;overflow:hidden}
+footer .top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-top:72px;padding-bottom:40px}
+footer .brand p{opacity:.8;max-width:30ch;margin-top:14px}
+footer h2{font-weight:700;font-size:15px;color:var(--yellow);margin-bottom:10px}
 footer li a,footer li{display:inline-block;padding:4px 0}
-@media (hover:hover){footer li a:hover{text-decoration:underline;text-underline-offset:4px}}
-footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:96px;font-size:14px;color:var(--muted)}
-
+footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;font-size:15px;opacity:.75}
+.big-word{font-family:var(--D);font-size:33vw;line-height:.75;color:var(--orange);text-align:center;margin-bottom:-4vw;user-select:none}
+[data-theme=dark] .features,[data-theme=dark] .cl .note{background:#0d0d0d;color:#fff}
+[data-theme=dark] .cl .note{border-color:#fff;box-shadow:5px 5px 0 #fff}
 @media (max-width:900px){
-  .hero-copy .wrap{grid-template-columns:1fr}
-  .panel h2{font-size:clamp(30px,8vw,40px)}
-  .panel p{font-size:15px}
-  .split,.row,.row.flip,.price .buy{grid-template-columns:1fr}
-  .side{position:static}
-  .row.flip .txt{order:0}
+  .kite-word{font-size:min(30vw,40vh);transform:translateY(-80%)}
+  .sticker{transform-origin:center}
+  .st-a{width:104px;height:104px;font-size:30px;left:4%;top:13%}
+  .st-b{font-size:20px;right:4%;top:12%}
+  .st-c,.st-d{display:none}
+  .intro-card{grid-template-columns:1fr;padding:16px}
+  .intro-card .ctas{grid-column:1}
+  .intro-card .ctas .alt{display:none}
+  .say{top:11vh;font-size:min(13vw,8vh)}
+  .copy{left:var(--pad);right:var(--pad);width:auto;bottom:4vh;font-size:16px;padding:16px}
+  .collage{display:flex;flex-direction:column}
+  .cl:nth-child(n){margin-top:0}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tile,.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1}
+  .list,.speclist{grid-column:1/-1;grid-row:auto}
+  .speclist .tbl{grid-template-columns:1fr}
+  .price .wrap,.demo .wrap{grid-template-columns:1fr}
   footer .top{grid-template-columns:1fr 1fr}
   footer .brand{grid-column:1/-1}
-  .buybar .nm{display:none}
 }
-@media (max-width:560px){.demo .points li{grid-template-columns:1fr;gap:2px}}
+@media (max-width:560px){.points li{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){.js .s-a .sticker{transform:none}}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 html,body{overflow-x:clip}
 html.loading{overflow:hidden}
-h1,h2,h3,p,ul,dl,dd{margin:0}
-ul{padding:0;list-style:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nav{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .3s,box-shadow .3s}
-.nav.solid{background:var(--paper)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.links{display:flex;gap:28px;font-size:15px;font-weight:500}
+.links a{padding:10px 0}
 .navr{display:flex;align-items:center;gap:8px}
 .menu{display:none}
-.nav .btn{white-space:nowrap}
+.nav .btn{white-space:nowrap;min-height:42px;padding:0 18px;font-size:15px}
 .nav .btn .short{display:none}
-.theme{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.theme{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation}
 .theme svg{width:20px;height:20px}
-@media (hover:hover){.theme:hover{background:var(--paper-2)}}
 .theme .moon,[data-theme=dark] .theme .sun{display:none}
 [data-theme=dark] .theme .moon{display:block}
 #loader{display:none}
-.js #loader{display:block;position:fixed;inset:0;z-index:50}
-#loader .bg{position:absolute;inset:0;background:var(--paper);transition:opacity .8s var(--ease)}
-#kitecv{position:absolute;inset:0;width:100%;height:100%}
-#loader .logo{position:absolute;left:var(--pad);top:24px}
-.count{position:absolute;right:var(--pad);bottom:clamp(20px,4vh,40px);text-align:right;transition:opacity .4s}
-.count b{display:block;font-variant-numeric:tabular-nums}
-.count b i{font-style:normal;font-size:.36em;letter-spacing:0;vertical-align:top;margin-left:.08em}
-.count>span{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
-.skip{position:absolute;left:var(--pad);bottom:clamp(20px,4vh,40px);min-height:44px;padding:0 4px;background:none;border:0;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:4px;transition:opacity .4s}
-#loader.cut .bg,#loader.cut .count,#loader.cut .skip,#loader.cut .logo{opacity:0}
-#loader.cut{pointer-events:none}
-#story{position:relative;height:640vh}
-.no-js #story{height:auto}
-#stage{position:sticky;top:0;z-index:1;height:100vh;height:100svh;overflow:clip}
-.no-js #stage{position:relative;height:auto;padding:120px 0 40px}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
-#gl.on{opacity:1}
-#labs{position:fixed;inset:0;z-index:4;pointer-events:none}
-.features .wrap,.specs,.price,.demo,footer{position:relative;z-index:3}
-.demo,footer{background:var(--paper)}
-.word{position:absolute;left:0;right:0;top:45%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;line-height:.8;z-index:1;pointer-events:none;user-select:none;transition:color .4s}
-.no-js .word{position:relative;top:auto;transform:none}
-.word .half{display:block;flex:none;overflow:hidden;padding:.06em .02em .04em}
-.word .half span{display:block;transition:transform 1.1s var(--ease)}
-.js .word .half span{transform:translateY(105%)}
-.js.ready .word .half span{transform:none}
-.js.ready .word .half:last-child span{transition-delay:.1s}
-.word .gap{width:.02em;flex:none;position:relative;align-self:stretch}
-#poster{position:absolute;left:50%;top:50%;width:2.4em;max-width:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .6s}
-.show-poster #poster,.no-js #poster{opacity:1}
-.hero-copy{position:absolute;left:0;right:0;bottom:clamp(20px,4vh,44px);z-index:3}
-.js .hero-copy .wrap>*{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js.ready .hero-copy .wrap>*{opacity:1;transform:none}
-.js.ready .hero-copy .wrap>:nth-child(2){transition-delay:.1s}
-.js.ready .hero-copy .wrap>:nth-child(3){transition-delay:.2s}
-.panel{position:absolute;z-index:3;left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));top:50%;transform:translateY(-50%);width:min(540px,calc(100vw - 2*var(--pad)));display:flex;flex-direction:column;gap:18px;opacity:0;visibility:hidden}
-.panel.live{visibility:visible}
-.no-js .panel{position:relative;left:auto;top:auto;transform:none;opacity:1;visibility:visible;margin:64px var(--pad) 0}
-.panel .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-.lab{position:absolute;left:0;top:0;z-index:3;opacity:0;pointer-events:none;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;padding:7px 11px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 4px 14px -4px rgba(0,0,0,.25);will-change:transform}
-.lab::before{content:"";position:absolute;right:100%;top:50%;width:16px;height:1.5px;background:var(--ink)}
-.row.dock{align-items:stretch}
-.row.dock .txt{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.slot{height:clamp(200px,20vw,300px);flex:none}
-.shot{position:relative;overflow:hidden}
-.shot img{width:100%}
+.js #loader{display:block;position:fixed;inset:0;z-index:50;transition:opacity .7s var(--ease)}
+#loader.done{opacity:0;pointer-events:none}
+.skip{position:absolute;left:var(--pad);bottom:clamp(20px,4vh,40px);min-height:44px;padding:0 4px;background:none;border:0;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px;color:inherit;opacity:.75}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.no-js .stage{position:relative;height:auto}
+.no-js .stage canvas{display:none}
 form{display:flex;flex-direction:column;gap:22px}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-legend{font-size:14px;font-weight:600;padding:0;margin-bottom:10px}
+legend{font-size:15px;font-weight:600;padding:0;margin-bottom:10px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .frow.org{grid-template-columns:2fr 1fr}
 .fld{display:flex;flex-direction:column;gap:8px}
-.fld label{font-size:14px;font-weight:600}
+.fld label{font-size:15px;font-weight:600}
 .fld input,.fld textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--field-line);border-radius:var(--r);background:var(--field);font:inherit;font-size:16px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 .fld textarea{resize:vertical;min-height:110px}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(249,106,6,.4)}
+.fld input[aria-invalid=true]{border-color:#d9381e}
 .school{display:none}
 .is-school .school{display:grid}
 form .btn{align-self:flex-start}
-.seg{display:inline-flex;padding:4px;background:var(--paper-2);gap:4px;align-self:flex-start;flex-wrap:wrap}
-.seg button{min-height:44px;padding:0 18px;border:0;background:transparent;font-weight:600;font-size:15px;cursor:pointer;touch-action:manipulation;color:var(--body)}
-.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 2px 8px -2px rgba(0,0,0,.1)}
+.seg{display:inline-flex;padding:4px;gap:4px;align-self:flex-start;flex-wrap:wrap;border-radius:calc(var(--r) + 4px)}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:var(--r);background:transparent;font-weight:600;font-size:15px;cursor:pointer;touch-action:manipulation}
 @media (max-width:1080px){
   .links{display:none}
   .menu{display:block;position:relative}
   .menu summary{list-style:none;min-height:44px;display:flex;align-items:center;padding:0 6px;font-weight:600;font-size:15px;cursor:pointer}
   .menu summary::-webkit-details-marker{display:none}
-  .menu ul{position:absolute;right:0;top:48px;background:var(--paper);padding:8px;min-width:200px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 16px 40px -12px rgba(0,0,0,.3)}
+  .menu ul{position:absolute;right:0;top:48px;padding:8px;min-width:200px;border-radius:12px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px -12px rgba(0,0,0,.35)}
   .menu li a{display:flex;min-height:44px;align-items:center;padding:0 12px}
-}
-@media (max-width:900px){
-  .word{top:36%}
-  .hero-copy .facts{display:none}
-  .panel{top:auto;bottom:0;transform:none;width:100%;left:0;padding:24px var(--pad) 28px;background:var(--paper);gap:12px}
-  .slot{height:220px}
-  .features .rows>.row:first-child .shot{margin-top:180px}   /* room for the drone to hover before it drops the board in */
 }
 @media (max-width:560px){
   .nav .btn .long{display:none}
   .nav .btn .short{display:inline}
-  .hero-copy .ctas .alt{display:none}
   .frow,.frow.org{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
@@ -259,8 +248,7 @@ form .btn{align-self:flex-start}
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="AtumX home">ATUM<b>X</b></a>
   <nav class="links" aria-label="Main">
-    <a href="#features">Products</a><a href="#features">Resources</a><a href="#top">Blog</a><a href="#top">Compare Us</a><a href="#top">About Us</a>
-    <a class="free" href="#top">Constructa<span>Free</span></a>
+    <a href="#features">Products</a><a href="#features">Resources</a><a href="#top">Blog</a><a href="#top">Compare Us</a><a href="#top">About Us</a><a href="#top">Constructa <span>Free</span></a>
   </nav>
   <div class="navr">
     <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
@@ -274,152 +262,94 @@ form .btn{align-self:flex-start}
   </div>
 </div></header>
 
-<!-- Loader: a kite climbs as the 3D model downloads. At 100% its string snaps. -->
 <div id="loader" role="progressbar" aria-label="Loading KITE" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-  <div class="bg"></div>
-  <canvas id="kitecv" aria-hidden="true"></canvas>
-  <span class="logo">ATUM<b>X</b></span>
-  <div class="count" aria-hidden="true"><b><span id="pct">0</span><i>%</i></b><span>Loading the KITE 3D model</span></div>
+  <div class="count" aria-hidden="true"><div><b id="pct">0</b><span>Loading the KITE 3D model</span></div></div>
   <button class="skip" id="skip" type="button">Skip intro</button>
 </div>
 
-<canvas id="gl" role="img" aria-label="3D model of the KITE drone. It turns, comes apart into its parts and flies as you scroll."></canvas>
-<div id="labs" aria-hidden="true">
-    <div class="lab" data-parts="KITE_canopy">Canopy</div>
-    <div class="lab" data-parts="KITE_pcb_board">WINGZ flight controller</div>
-    <div class="lab" data-parts="KITE_frame">Frame</div>
-    <div class="lab" data-parts="KITE_battery">Battery</div>
-    <div class="lab" data-parts="KITE_guard0,KITE_guard1,KITE_guard2,KITE_guard3" data-pick="right">Prop guards ×4</div>
-    <div class="lab" data-parts="KITE_motor_0,KITE_motor_1,KITE_motor_2,KITE_motor_3" data-pick="right">Motors ×4</div>
-    <div class="lab" data-parts="KITE_prop_0,KITE_prop_1,KITE_prop_2,KITE_prop_3" data-pick="top">Propellers ×4</div>
-</div>
-
 <main>
-<div id="story">
-  <div id="stage">
-    <h1 class="word" id="top" aria-label="KITE">
-      <span class="half" aria-hidden="true"><span>KI</span></span>
-      <span class="gap" id="gap"><img id="poster" src="img/sketch-drone.png" width="1000" height="800" alt=""></span>
-      <span class="half" aria-hidden="true"><span>TE</span></span>
-    </h1>
-
-    <div class="hero-copy" id="heroCopy"><div class="wrap">
-      <div class="lead">
-        <strong>Build it. Fly it.</strong>
-        <p>Assemble the frame, code the WINGZ flight controller with blocks or Python, practise in a simulator, then fly. A STEM drone kit for ages 14 and up.</p>
+<section id="show" aria-label="KITE">
+  <div class="stage" id="stage">
+    <div class="back" aria-hidden="true">
+      <div class="scene s-a" data-a="-1" data-b=".17"><div class="giant kite-word">KITE<span class="giant shadow" style="position:absolute">KITE</span></div></div>
+      <div class="scene s-b" data-a=".21" data-b=".43"><div class="giant say"><span>Every part</span><span>built to</span><span>be fixed.</span></div></div>
+      <div class="scene s-c" data-a=".47" data-b=".66"><div class="giant say"><span>One brain,</span><span>many</span><span>robots.</span></div></div>
+      <div class="scene s-d" data-a=".7" data-b="2"><div class="giant say"><span>Code it.</span><span>Practise it.</span><span>Fly it.</span></div></div>
+    </div>
+    <canvas id="gl" role="img" aria-label="The KITE drone with a swarm of smaller KITEs and coloured ribbons flying around it. As you scroll it comes apart into labelled parts, comes back together, and flies off."></canvas>
+    <div class="front">
+      <div class="scene s-a" data-a="-1" data-b=".17">
+        <h1 class="sr" id="top">KITE</h1>
+        <div class="sticker st-a">75 g<small>net weight</small></div>
+        <div class="sticker st-b">Ages 14+</div>
+        <div class="sticker st-c">~30 m<small>Wi-Fi range</small></div>
+        <div class="sticker st-d">~5 min<small>flight time</small></div>
+        <div class="intro-card"><strong>Build it.<br>Fly it.</strong><p>Assemble the frame, code the WINGZ flight controller with blocks or Python, practise in a simulator, then fly. A STEM drone kit for ages 14 and up.</p><div class="ctas"><a class="btn hot" href="#enquiry">Apply for free demo</a><a class="btn alt" href="#price">See price</a></div></div>
       </div>
-      <dl class="facts">
-        <div><dt>Weight</dt><dd>75 g</dd></div>
-        <div><dt>Flight time</dt><dd>~5 min</dd></div>
-        <div><dt>Wi-Fi range</dt><dd>~30 m</dd></div>
-        <div><dt>Ages</dt><dd>14+</dd></div>
-      </dl>
-      <div class="ctas">
-        <a class="btn" href="#enquiry">Apply for free demo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-        <a class="btn alt" href="#price">See price</a>
+      <div class="scene s-b" data-a=".21" data-b=".43">
+        <div class="copy c-b"><h2 class="sr">Every part built to be fixed.</h2><p>A crash is a repair, not the end.</p></div>
+        <div id="tags"></div>
       </div>
-    </div></div>
-
-    <section class="panel" id="p1" aria-labelledby="p1h">
-      <h2 id="p1h">One brain, many robots.</h2>
-      <p>The WINGZ flight controller sits under the canopy. Connect sensors, attach servos, and the same board runs a desk robot, a robot arm or a walker too.</p>
-    </section>
-    <section class="panel" id="p2" aria-labelledby="p2h">
-      <h2 id="p2h">Every part built to be fixed.</h2>
-      <p>A crash is a repair, not the end.</p>
-      <ul class="parts" aria-label="Parts">
-        <li>Canopy and frame</li><li>WINGZ board on its standoffs</li><li>Battery and battery mount</li><li>4 motors and 4 propellers</li><li>4 prop guards</li>
-      </ul>
-    </section>
-    <section class="panel" id="p3" aria-labelledby="p3h">
-      <h2 id="p3h">Code it. Practise it. <span class="soft">Fly it.</span></h2>
-      <p>Block coding first, MicroPython when you are ready. Rehearse every move in the Learning Space simulator before the first real flight.</p>
-      <div class="ctas"><a class="btn" href="#enquiry">Apply for free demo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn alt" href="#price">See price</a></div>
-    </section>
+      <div class="scene s-c" data-a=".47" data-b=".66">
+        <div class="copy c-c"><h2 class="sr">One brain, many robots.</h2><p>The WINGZ flight controller sits under the canopy. Connect sensors, attach servos, and the same board runs a desk robot, a robot arm or a walker too.</p></div>
+      </div>
+      <div class="scene s-d" data-a=".7" data-b="2">
+        <div class="copy c-d"><h2 class="sr">Code it. Practise it. Fly it.</h2><p>Block coding first, MicroPython when you are ready. Rehearse every move in the Learning Space simulator before the first real flight.</p><div class="ctas"><a class="btn hot" href="#enquiry">Apply for free demo</a><a class="btn alt" href="#price">See price</a></div></div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<section class="sec features" id="features" aria-labelledby="fh"><div class="wrap split">
-  <div class="side"><h2 class="h2" id="fh">One kit. Three ways to learn.</h2></div>
-  <div class="rows">
-    <div class="row">
-      <div class="txt"><h3>One brain, many robots.</h3><p>Connect sensors, attach servos, nothing stops the build. The WINGZ board that flies KITE also drives a desk robot, a robot arm and a walker.</p></div>
+<section class="sec features" id="features" aria-labelledby="fh"><div class="wrap">
+  <h2 class="h2" id="fh">One kit. Three ways to learn.</h2>
+  <div class="collage">
+    <figure class="cl">
       <div class="shot"><img src="img/lineup.jpg" width="1100" height="374" loading="lazy" alt="WINGZ board running a desk robot, a robot arm and a walker"></div>
-    </div>
-    <div class="row flip">
-      <div class="txt"><h3>Practise before you fly.</h3><p>Learning Space is a 3D drone simulator. Open the IMU Lab to see how the gyroscope and accelerometer steer the drone, explore PID, Fusion and Diag, then try the guided missions.</p></div>
+      <figcaption class="note"><h3>One brain, many robots.</h3><p>Connect sensors, attach servos, nothing stops the build. The WINGZ board that flies KITE also drives a desk robot, a robot arm and a walker.</p></figcaption>
+    </figure>
+    <figure class="cl">
       <div class="shot"><img src="img/simulator.jpg" width="900" height="691" loading="lazy" alt="Learning Space simulator showing a 3D drone and the IMU Lab"></div>
-    </div>
-    <div class="row dock">
-      <div class="txt"><div><h3>Code it your way.</h3><p>Start with drag-and-drop block coding: read the accelerometer, set the LEDs, build a crash detector. Move up to Python (MicroPython) on the same board when you are ready.</p></div><div class="slot" id="slot" aria-hidden="true"></div></div>
+      <figcaption class="note"><h3>Practise before you fly.</h3><p>Learning Space is a 3D drone simulator. Open the IMU Lab to see how the gyroscope and accelerometer steer the drone, explore PID, Fusion and Diag, then try the guided missions.</p></figcaption>
+    </figure>
+    <figure class="cl">
       <div class="shot"><img src="img/blocks.jpg" width="900" height="697" loading="lazy" alt="Block coding editor with a crash detection program for WINGZ"></div>
-    </div>
+      <figcaption class="note"><h3>Code it your way.</h3><p>Start with drag-and-drop block coding: read the accelerometer, set the LEDs, build a crash detector. Move up to Python (MicroPython) on the same board when you are ready.</p></figcaption>
+    </figure>
   </div>
 </div></section>
 
-<section class="sec specs" aria-label="What's in the box and specifications"><div class="wrap">
-  <div class="split">
-    <div class="side"><h2 class="h2">What’s in the box</h2></div>
-    <dl class="tbl box">
-      <div><dt>WINGZ flight controller</dt><dd>1</dd></div>
-      <div><dt>Drone motors</dt><dd>4</dd></div>
-      <div><dt>Two-blade propellers</dt><dd>4</dd></div>
-      <div><dt>Main frame</dt><dd>1</dd></div>
-      <div><dt>Battery mount</dt><dd>1</dd></div>
-      <div><dt>Propeller guards</dt><dd>4</dd></div>
-      <div><dt>Canopy</dt><dd>1</dd></div>
-      <div><dt>Rechargeable battery</dt><dd>1</dd></div>
-      <div><dt>Assembly screws (M3, with spares)</dt><dd>1 set</dd></div>
-      <div><dt>Propeller removal tool</dt><dd>1</dd></div>
-      <div><dt>Screwdriver</dt><dd>1</dd></div>
-    </dl>
-  </div>
-  <div class="split">
-    <div class="side"><h2 class="h2">Specifications</h2></div>
-    <dl class="tbl">
-      <div><dt>Type</dt><dd>Quadcopter, 4 motors and props</dd></div>
-      <div><dt>Flight controller</dt><dd>AtumX WINGZ</dd></div>
-      <div><dt>Coding</dt><dd>Block coding, Python (MicroPython)</dd></div>
-      <div><dt>Connectivity</dt><dd>Wi-Fi</dd></div>
-      <div><dt>Battery</dt><dd>Li-Po 1S 3.7 V, 1200 mAh</dd></div>
-      <div><dt>Flight / charge time</dt><dd>~5 min / ~45 min</dd></div>
-      <div><dt>Control range</dt><dd>~30 m</dd></div>
-      <div><dt>Assembled size</dt><dd>17 × 17 × 4 cm</dd></div>
-      <div><dt>Net weight</dt><dd>75 g</dd></div>
-      <div><dt>Material, colour</dt><dd>Nylon 6, orange and black</dd></div>
-      <div><dt>Age, assembly</dt><dd>14+, assembly required</dd></div>
-    </dl>
+<section class="sec wall" aria-labelledby="wh"><div class="wrap">
+  <h2 class="h2" id="wh" style="color:var(--yellow)">What’s inside.</h2>
+  <div class="tiles">
+    <div class="tile t1"><b>75 g</b><span>Net weight</span></div>
+    <div class="tile t2"><b>~5 min</b><span>Flight time, ~45 min to charge</span></div>
+    <div class="tile t3"><b>~30 m</b><span>Wi-Fi control range</span></div>
+    <div class="tile list"><h3>What’s in the box</h3><dl class="tbl "><div><dt>WINGZ flight controller</dt><dd>1</dd></div><div><dt>Drone motors</dt><dd>4</dd></div><div><dt>Two-blade propellers</dt><dd>4</dd></div><div><dt>Main frame</dt><dd>1</dd></div><div><dt>Battery mount</dt><dd>1</dd></div><div><dt>Propeller guards</dt><dd>4</dd></div><div><dt>Canopy</dt><dd>1</dd></div><div><dt>Rechargeable battery</dt><dd>1</dd></div><div><dt>Assembly screws (M3, with spares)</dt><dd>1 set</dd></div><div><dt>Propeller removal tool</dt><dd>1</dd></div><div><dt>Screwdriver</dt><dd>1</dd></div></dl></div>
+    <div class="tile t6"><b>1200</b><span>mAh Li-Po 1S 3.7 V battery</span></div>
+    <div class="tile t4"><b>17×17×4</b><span>cm assembled, Nylon 6, orange and black</span></div>
+    <div class="tile t5"><b>14+</b><span>Ages, assembly required</span></div>
+    <div class="tile speclist"><h3>Specifications</h3><dl class="tbl "><div><dt>Type</dt><dd>Quadcopter, 4 motors and props</dd></div><div><dt>Flight controller</dt><dd>AtumX WINGZ</dd></div><div><dt>Coding</dt><dd>Block coding, Python (MicroPython)</dd></div><div><dt>Connectivity</dt><dd>Wi-Fi</dd></div><div><dt>Battery</dt><dd>Li-Po 1S 3.7 V, 1200 mAh</dd></div><div><dt>Flight / charge time</dt><dd>~5 min / ~45 min</dd></div><div><dt>Control range</dt><dd>~30 m</dd></div><div><dt>Assembled size</dt><dd>17 × 17 × 4 cm</dd></div><div><dt>Net weight</dt><dd>75 g</dd></div><div><dt>Material, colour</dt><dd>Nylon 6, orange and black</dd></div><div><dt>Age, assembly</dt><dd>14+, assembly required</dd></div></dl></div>
   </div>
 </div></section>
 
-<section class="sec price" id="price" aria-labelledby="prh"><div class="wrap split">
-  <div class="side"><h2 class="h2" id="prh">Pick your crew.</h2></div>
-  <div class="buy">
-    <div class="amt">₹7,999<small>KITE drone kit, complete. Inclusive of GST.</small></div>
-    <div>
-      <h3>Everything to build and fly</h3>
-      <ul class="checks">
-      <li>Complete kit, ready to assemble</li>
-      <li>WINGZ flight controller, 4 motors, 4 propellers and 4 prop guards</li>
-      <li>Rechargeable 1S 1200 mAh battery included</li>
-      <li>Block coding and MicroPython</li>
-      <li>Simulator practice before you fly</li>
-      </ul>
-      <a class="btn go" href="#enquiry">Buy KITE<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-    </div>
+<section class="sec price" id="price" aria-labelledby="prh"><div class="wrap">
+  <div class="burst"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round" d="M196.0 100.0 L176.5 115.2 L188.7 136.7 L164.9 143.3 L167.9 167.9 L143.3 164.9 L136.7 188.7 L115.2 176.5 L100.0 196.0 L84.8 176.5 L63.3 188.7 L56.7 164.9 L32.1 167.9 L35.1 143.3 L11.3 136.7 L23.5 115.2 L4.0 100.0 L23.5 84.8 L11.3 63.3 L35.1 56.7 L32.1 32.1 L56.7 35.1 L63.3 11.3 L84.8 23.5 L100.0 4.0 L115.2 23.5 L136.7 11.3 L143.3 35.1 L167.9 32.1 L164.9 56.7 L188.7 63.3 L176.5 84.8 Z"/></svg><p class="amt">₹7,999<small>Inclusive of GST</small></p></div>
+  <div>
+    <h2 class="h2" id="prh">Pick your crew.</h2>
+    <p style="font-weight:700;margin-top:14px">KITE drone kit, complete.</p>
+    <ul aria-label="Everything to build and fly"><li>Complete kit, ready to assemble</li><li>WINGZ flight controller, 4 motors, 4 propellers and 4 prop guards</li><li>Rechargeable 1S 1200 mAh battery included</li><li>Block coding and MicroPython</li><li>Simulator practice before you fly</li></ul>
+    <a class="btn" href="#enquiry">Buy KITE</a>
   </div>
 </div></section>
 
-<section class="sec demo" id="enquiry" aria-labelledby="dh"><div class="wrap split">
-  <div class="side">
-    <h2 class="h2" id="dh">Apply for a free demo.</h2>
+<section class="sec demo" id="enquiry" aria-labelledby="dh"><div class="wrap">
+  <div class="intro"><h2 class="h2" id="dh">Apply for a free demo.</h2>
     <p>Tell us who you are and we will set up a call. Watch KITE in action, explore the features with our team and ask your questions.</p>
     <ul class="points">
       <li><b>Live demo</b><span>See it in action.</span></li>
       <li><b>Explore features</b><span>Get guided by our team.</span></li>
       <li><b>Learn and build</b><span>Ask your questions.</span></li>
-    </ul>
-  </div>
+    </ul></div>
   <!-- TODO: connect to the enquiry backend. The form only validates for now. -->
   <form id="form" novalidate>
     <fieldset>
@@ -436,42 +366,30 @@ form .btn{align-self:flex-start}
       <div class="fld"><label for="f-qty">Kits needed</label><input id="f-qty" name="qty" type="number" inputmode="numeric" min="1"></div>
     </div>
     <div class="fld"><label for="f-msg">Anything you want to ask?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-    <button class="btn" type="submit">Apply for free demo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    <button class="btn" type="submit">Apply for free demo</button>
   </form>
 </div></section>
 </main>
-
-<div class="buybar" id="buybar" aria-hidden="true"><span class="nm">KITE drone kit</span><span class="pr">₹7,999</span><a class="btn go" href="#price" tabindex="-1">Buy KITE</a></div>
 
 <footer><div class="wrap top">
   <div class="brand"><span class="logo">ATUM<b>X</b></span><p>Snap-together robotics kits for kids. Block coding &amp; Python. No soldering.</p></div>
   <div><h2>Pages</h2><ul><li><a href="#top">Resources</a></li><li><a href="#top">About</a></li><li><a href="#top">Privacy Policy</a></li></ul></div>
   <div><h2>Follow us</h2><ul><li><a href="#top">Instagram</a></li><li><a href="#top">YouTube</a></li><li><a href="#top">LinkedIn</a></li></ul></div>
   <div><h2>Contact</h2><ul><li><a href="mailto:info@atumx.in">info@atumx.in</a></li><li>Chennai, India</li></ul></div>
-</div><div class="wrap bottom"><span>© 2026 AtumX Inc. All rights reserved.</span><span>Designed and built in Chennai.</span></div></footer>
-
+</div><div class="wrap bottom"><span>© 2026 AtumX Inc. All rights reserved.</span><span>Designed and built in Chennai.</span></div><div class="big-word" aria-hidden="true">KITE</div></footer>
 <script>
-/* ======================================================================
-   Page logic that does not need three.js: model download, kite loader,
-   scroll story panels, form. Runs even if the 3D module never loads.
-   ====================================================================== */
 (function () {
   const doc = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const smooth = x => x * x * (3 - 2 * x);
-  const K = window.KITE = { p: 0, vel: 0, introAt: 0, ready: false, failed: false, real: 0 };
-
+  const K = window.KITE = { ready: false, failed: false, real: 0, p: 0 };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
   doc.classList.add('loading');
-
-  /* ---- model download (real progress over http, script tag on file://) ---- */
+  /* model download: real progress over http, a script tag on file:// */
   const MODEL = 'kite_glb.js', SIZE = 1922812;
   const viaScript = () => new Promise((res, rej) => {
-    const s = document.createElement('script');
-    s.src = MODEL; s.async = true;
-    const fake = setInterval(() => { K.real += (0.95 - K.real) * 0.05; }, 60);
+    const s = document.createElement('script'); s.src = MODEL; s.async = true;
+    const fake = setInterval(() => { K.real += (.95 - K.real) * .05; }, 60);
     s.onload = () => { clearInterval(fake); K.real = 1; window.KITE_GLB ? res(window.KITE_GLB) : rej(new Error('model missing')); };
     s.onerror = () => { clearInterval(fake); rej(new Error('model failed')); };
     document.head.appendChild(s);
@@ -479,18 +397,10 @@ form .btn{align-self:flex-start}
   K.b64 = (async () => {
     try {
       if (location.protocol === 'file:') throw 0;
-      const r = await fetch(MODEL);
-      if (!r.ok || !r.body) throw 0;
-      const len = +r.headers.get('content-length');
-      const total = r.headers.get('content-encoding') || !len ? SIZE : len;
-      const reader = r.body.getReader(), chunks = [];
-      let got = 0;
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value); got += value.length;
-        K.real = clamp(got / total);
-      }
+      const r = await fetch(MODEL); if (!r.ok || !r.body) throw 0;
+      const len = +r.headers.get('content-length'), total = r.headers.get('content-encoding') || !len ? SIZE : len;
+      const reader = r.body.getReader(), chunks = []; let got = 0;
+      for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; K.real = clamp(got / total); }
       K.real = 1;
       const text = await new Blob(chunks).text();
       return text.slice(text.indexOf('"') + 1, text.lastIndexOf('"'));
@@ -498,244 +408,52 @@ form .btn{align-self:flex-start}
   })();
   K.b64.catch(() => { K.failed = true; });
 
-  /* ---- kite loader ---- */
-  const loader = document.getElementById('loader');
-  const cv = document.getElementById('kitecv');
-  const ctx = cv.getContext('2d');
-  const pctEl = document.getElementById('pct');
-  let INK = '#141414', PAPER = '#eeefec';
-  const readColors = () => { const cs = getComputedStyle(doc); INK = cs.getPropertyValue('--ink').trim(); PAPER = cs.getPropertyValue('--paper').trim(); };
-  readColors();
-  let W = 0, H = 0, dpr = 1;
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-  }
-  size(); addEventListener('resize', size);
-
-  // A classic kite (short top, long tail end, spine, curved bow, triangle tab),
-  // shaded in four facets like the KITE canopy seen from above, with the
-  // frame's screw holes at the joints.
-  const KH = 290, CX = 100, CY = 130;               // local box 200 x 290, string ties on at (100,130)
-  const T = [100, 0], R = [196, 96], B = [100, 250], L = [4, 96], C = [100, 96];
-  const tri = (a, b, c) => { const p = new Path2D(); p.moveTo(...a); p.lineTo(...b); p.lineTo(...c); p.closePath(); return p; };
-  const facets = [[tri(T, R, C), '#f88026'], [tri(T, L, C), '#fa6804'], [tri(B, R, C), '#ed5b07'], [tri(B, L, C), '#d24f06']];   // lit to shaded, from the product photo
-  const sail = new Path2D('M100 0 L196 96 L100 250 L4 96 Z');
-  const tab = new Path2D('M100 236 L72 284 Q70 290 77 290 L123 290 Q130 290 128 284 Z');
-  const spine = new Path2D('M100 0 L100 250');
-  const bow = new Path2D('M4 96 Q100 14 196 96');
-  const holes = [L, R, C, [100, 172]];
-  function drawKite(x, y, s, rot) {
-    const k = s / KH;
-    ctx.save();
-    ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); ctx.translate(-CX, -CY);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#141414';
-    ctx.fillStyle = '#c04a05'; ctx.fill(tab); ctx.lineWidth = 6; ctx.stroke(tab);
-    for (const [p, c] of facets) { ctx.fillStyle = c; ctx.fill(p); }
-    ctx.lineWidth = 8; ctx.stroke(sail);
-    ctx.lineWidth = 5; ctx.stroke(spine); ctx.stroke(bow);
-    for (const [hx, hy] of holes) { ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 7); ctx.fillStyle = '#f4f1ec'; ctx.fill(); ctx.lineWidth = 4; ctx.stroke(); }
-    ctx.restore();
-  }
-  const local = (x, y, s, rot, lx, ly) => {   // kite-local point -> screen
-    const k = s / KH, dx = (lx - CX) * k, dy = (ly - CY) * k, c = Math.cos(rot), sn = Math.sin(rot);
-    return [x + dx * c - dy * sn, y + dx * sn + dy * c];
+  /* loader: the concept draws its own; this keeps time and decides when it ends */
+  const loader = document.getElementById('loader'), pctEl = document.getElementById('pct');
+  const t0 = performance.now(), MIN = matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 2200;
+  let shown = 0, over = false;
+  K.finish = () => {
+    if (over) return; over = true;
+    loader.setAttribute('aria-valuenow', '100'); pctEl.textContent = '100';
+    loader.classList.add('done'); doc.classList.remove('loading'); doc.classList.add('ready');
+    K.introAt = performance.now();
+    setTimeout(() => loader.remove(), 800);
   };
+  document.getElementById('skip').addEventListener('click', K.finish);
+  addEventListener('keydown', e => { if (e.key === 'Escape') K.finish(); });
+  setTimeout(() => K.finish(), 30000);
+  (function tick(now) {
+    if (over) return;
+    requestAnimationFrame(tick);
+    const target = Math.min(K.real * .94 + (K.ready ? .06 : 0), (now - t0) / MIN);
+    shown += (target - shown) * .12;
+    if (target >= 1 && shown > .995) shown = 1;
+    const n = Math.floor(shown * 100);
+    if (pctEl.textContent != n) { pctEl.textContent = n; loader.setAttribute('aria-valuenow', n); }
+    K.shown = shown;
+    if (shown >= 1 || (K.failed && now - t0 > 1500)) K.finish();
+  })(t0);
 
-  // verlet rope used for the tail and, once cut, the string
-  function rope(points, seg) { return { p: points.map(([x, y]) => ({ x, y, ox: x, oy: y })), seg }; }
-  function stepRope(r, dt, ax, ay, pinA, pinB) {
-    for (const q of r.p) {
-      const vx = (q.x - q.ox) * .985, vy = (q.y - q.oy) * .985;
-      q.ox = q.x; q.oy = q.y;
-      q.x += vx + ax * dt * dt; q.y += vy + ay * dt * dt;
-    }
-    for (let it = 0; it < 6; it++) {
-      if (pinA) { r.p[0].x = pinA[0]; r.p[0].y = pinA[1]; }
-      if (pinB) { const l = r.p[r.p.length - 1]; l.x = pinB[0]; l.y = pinB[1]; }
-      for (let i = 1; i < r.p.length; i++) {
-        const a = r.p[i - 1], b = r.p[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, f = (d - r.seg) / d / 2;
-        const fa = (i === 1 && pinA) ? 0 : 1, fb = (i === r.p.length - 1 && pinB) ? 0 : 1;
-        a.x += dx * f * fa * (fb ? 1 : 2); a.y += dy * f * fa * (fb ? 1 : 2);
-        b.x -= dx * f * fb * (fa ? 1 : 2); b.y -= dy * f * fb * (fa ? 1 : 2);
-      }
-    }
-  }
-  function drawRope(r, w) {
-    ctx.beginPath(); ctx.moveTo(r.p[0].x, r.p[0].y);
-    for (let i = 1; i < r.p.length - 1; i++) { const a = r.p[i], b = r.p[i + 1]; ctx.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2); }
-    const l = r.p[r.p.length - 1]; ctx.lineTo(l.x, l.y);
-    ctx.lineWidth = w; ctx.strokeStyle = INK; ctx.stroke();
-  }
-  function drawBows(r, s) {
-    const b = s * .05;
-    for (let i = 3; i < r.p.length; i += 3) {
-      const q = r.p[i], n = r.p[i - 1], a = Math.atan2(q.y - n.y, q.x - n.x) + Math.PI / 2;
-      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(a);
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-b, -b * .7); ctx.lineTo(-b, b * .7); ctx.closePath();
-      ctx.moveTo(0, 0); ctx.lineTo(b, -b * .7); ctx.lineTo(b, b * .7); ctx.closePath();
-      ctx.fillStyle = i % 2 ? INK : '#fa6804'; ctx.fill(); ctx.restore();
-    }
-  }
-
-  let state = 'fly', shown = 0, t0 = performance.now(), last = t0, cutAt = 0, doneAt = 0;
-  const MIN_MS = reduce ? 600 : 2600;
-  const kite = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0 };
-  let lower = null, upper = null;
-  const anchor = () => [W * .07, H + 8];
-
-  function kitePose(t) {
-    const s = Math.max(130, Math.min(W, H) * .24);
-    const climb = smooth(shown);
-    const wob = reduce ? 0 : 1;
-    const x = W * (.42 + .2 * climb) + wob * (Math.sin(t * .7) * W * .025 + Math.sin(t * 2.3) * 6);
-    const y = H * (.6 - .3 * climb) + wob * (Math.sin(t * 1.15) * H * .022 + Math.sin(t * 3.1) * 4);
-    const rot = -.2 + wob * (Math.sin(t * .9) * .09 + Math.sin(t * 2.6) * .025);
-    return { x, y, s, rot };
-  }
-
-  function finish() {            // string snaps
-    if (state !== 'fly') return;
-    state = 'cut'; cutAt = performance.now();
-    shown = 1; pctEl.textContent = '100'; loader.setAttribute('aria-valuenow', '100');
-    if (K.failed || !K.ready) doc.classList.add('show-poster');
-    const t = (cutAt - t0) / 1000, k = kitePose(t);
-    Object.assign(kite, { x: k.x, y: k.y, rot: k.rot, vx: 70, vy: -140, vr: .9 });
-    // turn the taut string into a rope and cut it a little above the middle
-    const [ax, ay] = anchor(), [bx, by] = local(k.x, k.y, k.s, k.rot, CX, CY);
-    const cx = (ax + bx) / 2 + W * .06, cy = (ay + by) / 2 + H * .1, N = 30, pts = [];
-    for (let i = 0; i <= N; i++) { const u = i / N, v = 1 - u; pts.push([v * v * ax + 2 * v * u * cx + u * u * bx, v * v * ay + 2 * v * u * cy + u * u * by]); }
-    let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-    const seg = len / N, cut = 17;
-    lower = rope(pts.slice(0, cut), seg);
-    upper = rope(pts.slice(cut), seg);
-    // the cut ends recoil apart
-    lower.p[lower.p.length - 1].ox += 14; lower.p[lower.p.length - 1].oy -= 10;
-    upper.p[0].ox -= 18; upper.p[0].oy += 12;
-    setTimeout(reveal, reduce ? 0 : 280);
-  }
-  function reveal() {
-    loader.classList.add('cut');
-    doc.classList.add('ready');
-    doc.classList.remove('loading');
-    K.introAt = performance.now() + (reduce ? 0 : 450);
-  }
-  function remove() { state = 'gone'; loader.remove(); }
-
-  document.getElementById('skip').addEventListener('click', () => { if (state === 'fly') { finish(); } remove(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && state !== 'gone') { finish(); remove(); } });
-  // never trap people behind the loader
-  setTimeout(() => { if (state === 'fly') { K.failed = K.failed || !K.ready; finish(); } }, 30000);
-
-  function loop(now) {
-    if (state === 'gone') return;
-    requestAnimationFrame(loop);
-    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
-    const t = (now - t0) / 1000;
-
-    if (state === 'fly') {
-      const target = Math.min(K.real * .94 + (K.ready ? .06 : 0), (now - t0) / MIN_MS);
-      shown += (target - shown) * (1 - Math.exp(-dt * 6));
-      if (target >= 1 && shown > .995) shown = 1;
-      const n = Math.floor(shown * 100);
-      if (pctEl.textContent != n) { pctEl.textContent = n; loader.setAttribute('aria-valuenow', n); }
-      if (shown >= 1 || (K.failed && now - t0 > 1200)) finish();
-    }
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    let k;
-    if (state === 'fly') {
-      k = kitePose(t);
-      const [ax, ay] = anchor(), [bx, by] = local(k.x, k.y, k.s, k.rot, CX, CY);
-      ctx.beginPath(); ctx.moveTo(ax, ay);
-      ctx.quadraticCurveTo((ax + bx) / 2 + W * .06, (ay + by) / 2 + H * .1, bx, by);
-      ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.stroke();
-    } else {
-      if (reduce) { kite.vy = 0; kite.vx = 0; kite.vr = 0; }
-      kite.vy += 520 * dt; kite.vx += Math.sin(t * 3.2) * 160 * dt;
-      kite.vx *= .995; kite.vy *= .992;
-      kite.vr += Math.sin(t * 4.7) * 5 * dt;
-      kite.x += kite.vx * dt; kite.y += kite.vy * dt; kite.rot += kite.vr * dt;
-      k = { x: kite.x, y: kite.y, s: Math.max(130, Math.min(W, H) * .24), rot: kite.rot };
-      const bridle = local(k.x, k.y, k.s, k.rot, CX, CY);
-      stepRope(lower, dt, 0, 900, anchor(), null);
-      stepRope(upper, dt, 0, 600, null, bridle);
-      drawRope(lower, 1.5); drawRope(upper, 1.5);
-      if (now - cutAt > 2600 || (kite.y - k.s > H && now - cutAt > 900) || reduce && now - cutAt > 700) remove();
-    }
-
-    drawKite(k.x, k.y, k.s, k.rot);
-  }
-  requestAnimationFrame(loop);
-
-  /* ---- fit KITE to the viewport width ---- */
-  const word = document.querySelector('.word');
-  function fit() {
-    word.style.fontSize = '';
-    const fs = parseFloat(getComputedStyle(word).fontSize);
-    const [a, g, b] = [...word.children].map(c => c.getBoundingClientRect().width);
-    const mob = innerWidth <= 900;
-    // the word sits centred on the page; the drone moves to wherever the gap lands
-    const size = Math.min(fs * innerWidth * (mob ? .94 : .9) / (a + g + b), innerHeight * (mob ? .3 : .44));
-    word.style.fontSize = size + 'px';
-    K.gapX = 0;   // the word is centred and the drone sits on top of it, dead centre
-  }
-  fit(); addEventListener('resize', fit);
-  const refit = () => { fit(); dispatchEvent(new Event('resize')); };
-  if (document.fonts) {
-    // ask for the exact face the word uses; fonts.ready alone can resolve before Archivo is even requested
-    document.fonts.load("900 100px 'Schibsted Grotesk'", 'KITE').then(refit, () => {});
-    document.fonts.ready.then(refit);
-    document.fonts.addEventListener('loadingdone', refit);
-  }
-
-  /* ---- scroll story: hero letters + panels ---- */
-  const story = document.getElementById('story');
-  const halves = [...document.querySelectorAll('.word .half')];
-  const heroCopy = document.getElementById('heroCopy');
-  const panels = ['p1', 'p2', 'p3'].map(id => document.getElementById(id));
-  const nav = document.getElementById('nav');
-  const win = (p, a, b, f) => smooth(clamp((p - a) / f)) * smooth(clamp((b - p) / f));
-  let ps = 0, lastS = performance.now(), prevP = 0;
-  function story_(now) {
-    requestAnimationFrame(story_);
-    const dt = Math.min((now - lastS) / 1000, .1); lastS = now;
-    const r = story.getBoundingClientRect();
-    const target = clamp(-r.top / Math.max(1, r.height - innerHeight));
-    ps += (target - ps) * (1 - Math.exp(-dt * (reduce ? 60 : 5)));
-    K.vel += ((ps - prevP) / Math.max(dt, 1e-3) - K.vel) * .15; prevP = ps;
-    K.p = ps;
-    const split = smooth(clamp(ps / .13));
-    halves[0].style.transform = `translate3d(${-split * 55}vw,0,0)`;
-    halves[1].style.transform = `translate3d(${split * 55}vw,0,0)`;
-    halves[0].style.opacity = halves[1].style.opacity = (1 - split).toFixed(3);
-    heroCopy.style.opacity = (1 - clamp(ps / .06)).toFixed(3);
-    heroCopy.style.visibility = ps > .07 ? 'hidden' : '';
-    const wins = [win(ps, .2, .4, .05), win(ps, .47, .7, .05), smooth(clamp((ps - .8) / .06))];
-    panels.forEach((el, i) => { el.style.opacity = wins[i].toFixed(3); el.classList.toggle('live', wins[i] > .02); });
-    nav.classList.toggle('solid', scrollY > 40);
-  }
-  requestAnimationFrame(story_);
-
-  /* ---- light / dark ---- */
+  /* light / dark */
   const themeBtn = document.getElementById('theme'), meta = document.querySelector('meta[name=theme-color]');
   function syncTheme() {
     const dark = doc.dataset.theme === 'dark';
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    readColors(); meta.content = PAPER;
+    meta.content = getComputedStyle(doc).getPropertyValue('--bg').trim();
     K.dark = dark; dispatchEvent(new Event('kitetheme'));
   }
   themeBtn.addEventListener('click', () => {
     doc.dataset.theme = doc.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('kite-theme-spec', doc.dataset.theme); } catch (e) {}
+    try { localStorage.setItem('kite-theme-maximal', doc.dataset.theme); } catch (e) {}
     syncTheme();
   });
   syncTheme();
 
-  /* ---- demo form ---- */
+  /* solid nav once the page moves */
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+
+  /* demo form */
   const f = document.getElementById('form'), a = document.getElementById('b-stu'), b = document.getElementById('b-sch');
   const set = s => { f.classList.toggle('is-school', s); a.setAttribute('aria-pressed', String(!s)); b.setAttribute('aria-pressed', String(s)); };
   a.onclick = () => set(false); b.onclick = () => set(true);
@@ -747,13 +465,34 @@ form .btn{align-self:flex-start}
   });
   f.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
 })();
-</script>
 
+(function () {
+  const K = window.KITE, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => x * x * (3 - 2 * x);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loader = document.getElementById('loader'), LC = ['#f96a06', '#f6c33b', '#e2442b', '#ffffff'];
+  (function flood() { if (!document.getElementById('loader')) return; loader.style.backgroundColor = LC[Math.min(3, Math.floor((K.shown || 0) * 4))]; requestAnimationFrame(flood); })();
+  const show = document.getElementById('show'), stage = document.getElementById('stage');
+  const scenes = [...document.querySelectorAll('.scene')].map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+  // each scene floods the screen with its own colour; text colour follows
+  const BG = [[0, [249, 106, 6], '#000'], [.19, [246, 195, 59], '#000'], [.45, [0, 0, 0], '#f96a06'], [.68, [226, 68, 43], '#fff']];
+  const win = (p, a, b, f = .02) => smooth(clamp((p - a) / f)) * smooth(clamp((b - p) / f));
+  let ps = 0;
+  (function loop() {
+    requestAnimationFrame(loop);
+    const r = show.getBoundingClientRect();
+    ps += (clamp(-r.top / Math.max(1, r.height - innerHeight)) - ps) * (RM ? 1 : .14); K.p = ps;
+    for (const s of scenes) { const o = win(ps, s.a, s.b); s.el.style.opacity = o.toFixed(3); s.el.classList.toggle('live', o > .02); }
+    let i = 0; while (i < BG.length - 1 && ps > BG[i + 1][0]) i++;
+    const nx = BG[Math.min(i + 1, BG.length - 1)], u = i < BG.length - 1 ? smooth(clamp((ps - nx[0] + .02) / .04)) : 0;
+    const c = BG[i][1].map((v, k) => Math.round(v + (nx[1][k] - v) * u));
+    stage.style.backgroundColor = `rgb(${c})`;
+    stage.style.color = u > .5 ? nx[2] : BG[i][2];
+    K.scene = i;
+  })();
+})();
+</script>
 <script type="module">
-/* ======================================================================
-   3D KITE: physically based materials, studio reflections, spinning
-   props, scroll-driven camera, explode view and part labels.
-   ====================================================================== */
+/* Realistic KITE core: shared with index.html (CAD model, studio HDRI, materials, printed finish, prop blur). */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -1112,263 +851,180 @@ async function loadModel() {
   return { model, props, wires };
 }
 
-function buildExplode(model) {
-  const box = new THREE.Box3(), V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const add = (name, fn, extra = []) => {
-    const o = model.getObjectByName(name);
-    if (!o) return;
-    const objs = [o, ...extra].filter(Boolean);
-    const c = box.setFromObject(o).getCenter(new THREE.Vector3());
-    const out = V(c.x, 0, c.z); out.lengthSq() > 1 ? out.normalize() : out.set(0, 0, 0);
-    parts.push({ objs: objs.map(x => ({ o: x, base: x.position.clone(), sc: x.scale.x })), off: fn(out), board: /^KITE_pcb_/.test(name) });
-  };
-  add('KITE_canopy', () => V(0, 80, 0));
-  ['edge', 'board', 'conn', 'tin', 'dark', 'metal', 'cap'].forEach(n => add('KITE_pcb_' + n, () => V(0, 38, 0)));
-  add('KITE_mount', () => V(0, -34, 0));
-  add('KITE_battery', () => V(0, -66, 0));
-  add('KITE_battery_label', () => V(0, -66, 0));
-  for (let i = 0; i < 4; i++) {
-    add('KITE_guard' + i, o => o.clone().multiplyScalar(52).add(V(0, -14, 0)));
-    for (const n of ['KITE_motor_' + i, 'KITE_motorcap_' + i]) add(n, o => o.clone().multiplyScalar(24).add(V(0, 24, 0)));
-    add('KITE_prop_' + i, o => o.clone().multiplyScalar(24).add(V(0, 72, 0)));
-  }
-  for (const l of labs) {
-    const objs = l.dataset.parts.split(',').map(n => model.getObjectByName(n)).filter(Boolean);
-    if (objs.length) labTargets.push({ el: l, objs, pick: l.dataset.pick || '', w: 0 });
-  }
-}
 
-/* camera keyframes along the story. el/az in degrees, d distance,
-   e explode amount, s how far the drone slides right to make room for text */
-const KF = [
-  { p: 0,   el: 89, az: 0,   d: 0,   e: 0, s: 0 },     // hero: top down, orange guards up, like the loader kite; d fits the KI_TE gap
-  { p: .07, el: 89, az: 0,   d: 0,   e: 0, s: 0 },
-  { p: .22, el: 28, az: -32, d: 620, e: 0, s: 1 },     // WINGZ, three-quarter front
-  { p: .38, el: 34, az: -18, d: 620, e: 0, s: 1 },
-  { p: .54, el: 24, az: 38,  d: 760, e: 1, s: 1 },     // exploded
-  { p: .68, el: 26, az: 52,  d: 760, e: 1, s: 1 },
-  { p: .84, el: 16, az: 96,  d: 560, e: 0, s: 1 },     // flying
-  { p: 1,   el: 30, az: 160, d: 540, e: 0, s: 1 },
-];
-const DRONE_W = 225;            // on-screen width of the model seen from above, world units
-let heroD = 700;
-function keyAt(p) {
-  let i = 0;
-  while (i < KF.length - 2 && p > KF[i + 1].p) i++;
-  const a = KF[i], b = KF[i + 1], raw = clamp((p - a.p) / (b.p - a.p)), t = smooth(raw);
-  const da = a.d || heroD, db = b.d || heroD;
-  const moving = a.el !== b.el || a.az !== b.az || a.d !== b.d || a.e !== b.e;
-  return { el: lerp(a.el, b.el, t), az: lerp(a.az, b.az, t), d: lerp(da, db, t), e: lerp(a.e, b.e, t), s: lerp(a.s, b.s, t), arc: moving ? Math.sin(raw * Math.PI) : 0 };
-}
-
-let W = 1, H = 1, mobile = false;
+/* ---------------- rig: placing the drone on screen ---------------- */
+const stageEl = canvas.parentElement;
+const TAN = 2 * Math.tan(15 * Math.PI / 180), DRONE_W = 225;
+let W = 1, H = 1;
 function resize() {
-  W = canvas.clientWidth; H = canvas.clientHeight; mobile = W <= 900;
+  W = stageEl.clientWidth; H = stageEl.clientHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setSize(W, H, false);
   camera.aspect = W / H;
-  // hero: the drone sits over the word, large, but clear of the copy at the bottom of the screen
-  const heroPx = mobile ? Math.min(W * .74, H * .36) : Math.min(W * .38, H * .5);
-  heroD = clamp(DRONE_W * H / (heroPx * 2 * Math.tan(15 * Math.PI / 180)), 320, 5000);
-  for (const l of labTargets) l.w = 0;
 }
-addEventListener('resize', resize);
-
-const tmp = new THREE.Vector3(), tbox = new THREE.Box3();
-let spin = 0, last = performance.now(), tilt = 0;
-const t0 = last;
-
-const storyEl = document.getElementById('story');
-const shots = [...document.querySelectorAll('.features .shot')];
-const slot = document.getElementById('slot');
-const TAN = 2 * Math.tan(15 * Math.PI / 180);
-const docBox = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, w: r.width, h: r.height, top: r.top + scrollY, bottom: r.bottom + scrollY }; };
-const camR = new THREE.Vector3(), camF = new THREE.Vector3();
-let sy = scrollY, featD = 0, prevX = 0, prevY = 0, leanX = 0, leanY = 0;
-
-// where the scroll story puts the drone at progress p: screen centre, distance, view
-function storyState(p) {
-  const k = keyAt(p);
-  const wordY = mobile ? .36 : .45;
-  const ox = -(K.gapX || 0) * (1 - k.s) + (mobile ? 0 : -W * .22 * k.s);
-  const oy = H * (.5 - wordY) * (1 - k.s) + (mobile ? H * .14 : 0) * k.s;
-  let d = k.d;
-  if (k.s > 0) {
-    if (!mobile && W < 1200) d *= 1 + (1200 - W) / 1200 * .7 * k.s;
-    if (W / H < 1) d *= 1 + (1 - W / H) * 1.6 * k.s;
+addEventListener('resize', resize); resize();
+// put the drone's centre at screen point (cx, cy), px wide, seen from elevation el / azimuth az (degrees)
+function aim(cx, cy, px, el, az) {
+  const d = DRONE_W * H / (Math.max(px, 20) * TAN);
+  camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H); camera.updateProjectionMatrix();
+  const e = el * Math.PI / 180, a = az * Math.PI / 180;
+  camera.position.set(d * Math.cos(e) * Math.sin(a), d * Math.sin(e), d * Math.cos(e) * Math.cos(a));
+  camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+}
+let spin = 0;
+function spinProps(rate, dt) {
+  spin += dt * rate;
+  if (!kite) return;
+  const blur = clamp(rate / 60);
+  for (const pr of kite.props) {
+    pr.prop.rotation.y = pr.dir * spin;
+    pr.disc.material.opacity = blur; pr.disc.visible = rate > 4;
+    for (const b of pr.blades) { b.material.opacity = 1 - blur; b.material.transparent = blur > .01; b.visible = blur < .9; }
   }
-  return { cx: W / 2 - ox, cy: H / 2 - oy, d, el: k.el, az: k.az, e: k.e, b: 0, s: k.s, arc: k.arc };
 }
+// a set of model nodes moved together; centre measured in model space (call before the model is scaled)
+function unit(names) {
+  const objs = names.map(n => kite.model.getObjectByName(n)).filter(Boolean).map(o => ({ o, base: o.position.clone() }));
+  const box = new THREE.Box3(); objs.forEach(x => box.expandByObject(x.o));
+  return { objs, c: box.getCenter(new THREE.Vector3()) };
+}
+function moveUnit(u, x, y, z) { for (const it of u.objs) it.o.position.set(it.base.x + x, it.base.y + y, it.base.z + z); }
+const _p = new THREE.Vector3();
+function toScreen(v) { _p.copy(v).applyMatrix4(kite.model.matrixWorld).project(camera); return [(_p.x * .5 + .5) * W, (-_p.y * .5 + .5) * H]; }
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-/* After the story the drone follows the reader down the features. It shrinks,
-   hovers over the first picture and drops its WINGZ board into it, slips in
-   after it and comes out underneath, dives into the simulator picture, then
-   lands in the space under "Code it your way". Keys are document positions
-   measured from the live layout, so the path holds at any screen size.
-   b is how far the board has dropped, as a share of featD pixels. */
-function featureKeys(sc0) {
-  const end = storyState(1);
-  const a = docBox(shots[0]), b = docBox(shots[1]), c = docBox(slot);
-  const small = mobile ? Math.min(170, W * .42) : clamp(W * .15, 180, 250);
-  const keys = [];
-  const add = (s, x, y, px, e, bd, el = 30, az = 205) => {
-    const prev = keys[keys.length - 1];
-    keys.push({ s: prev ? Math.max(s, prev.s + 1) : s, x, y, px, e, b: bd, el, az });
+/* ---------------- Maximal: main drone, a swarm, stripe ribbons ---------------- */
+catcher.visible = false; shadow.visible = false;
+const tagsEl = document.getElementById('tags');
+const EX = [], TAGS = [];
+function setupExplode() {
+  kite.model.updateMatrixWorld(true);
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const add = (names, fn, label) => {
+    const u = unit(names); const out = V(u.c.x, 0, u.c.z); out.lengthSq() > 1 ? out.normalize() : out.set(0, 0, 0);
+    const ex = { u, off: fn(out) }; EX.push(ex);
+    if (label) { const el = document.createElement('span'); el.className = 'tag-l'; el.textContent = label; el.style.rotate = ((TAGS.length % 2 ? 1 : -1) * (2 + TAGS.length % 3)) + 'deg'; tagsEl.appendChild(el); TAGS.push({ ex, el }); }
   };
-  const hoverY = a.top - small * .8;
-  featD = a.y - hoverY;
-  const s1 = a.y - .72 * H, s2 = b.y - .5 * H, s3 = c.y - .55 * H;   // s1: picture 1 still low on screen, so the hover has room above it
-  add(sc0, end.cx, sc0 + end.cy, DRONE_W * H / (end.d * TAN), end.e, 0, end.el, end.az);
-  add(s1, a.x, hoverY, small, 0, 0);                 // hovering over picture 1
-  add(s1 + .09 * H, a.x, hoverY, small, 1, 0);       // comes apart
-  add(s1 + .22 * H, a.x, hoverY, small, 1, 1);       // the WINGZ board drops into the picture
-  add(s1 + .32 * H, a.x, a.y, small, 1, 0);          // the rest follows it in (y and b move together, so the board holds still)
-  add(s1 + .38 * H, a.x, a.y, small, 0, 0);          // back together, out of sight
-  add((s1 + .38 * H + s2) / 2, lerp(a.x, b.x, .2), lerp(a.bottom, b.top, .55), small, 0, 0);  // out the bottom, drifting left
-  add(s2, b.x, b.y, small, 0, 0);                    // into the simulator
-  add(s2 + .08 * H, b.x, b.y, small, 0, 0);
-  const txt = docBox(slot.parentElement), gutter = txt.x + txt.w / 2;
-  add(lerp(s2 + .08 * H, s3, .3), lerp(b.x, gutter, .5), b.bottom + small * .55, small * .9, 0, 0);   // out the bottom of the simulator
-  add(lerp(s2 + .08 * H, s3, .65), gutter, lerp(txt.top, c.y, .45), small * .8, 0, 0);               // down the gutter beside the text
-  add(s3, c.x, c.y, Math.min(c.w * .85, c.h * 1.5, mobile ? 230 : 330), 0, 0);               // parked under the text
-  return keys;
+  add(['KITE_canopy'], () => V(0, 90, 0), 'Canopy');
+  add(['KITE_pcb_edge', 'KITE_pcb_board', 'KITE_pcb_conn', 'KITE_pcb_tin', 'KITE_pcb_dark', 'KITE_pcb_metal', 'KITE_pcb_cap'], () => V(0, 44, 0), 'WINGZ flight controller');
+  add(['KITE_frame'], () => V(0, 0, 0), 'Frame');
+  add(['KITE_mount'], () => V(0, -40, 0), 'Battery mount');
+  add(['KITE_battery', 'KITE_battery_label'], () => V(0, -76, 0), 'Battery');
+  for (let i = 0; i < 4; i++) {
+    add(['KITE_guard' + i], o => o.clone().multiplyScalar(62).add(V(0, -16, 0)), i === 0 ? 'Prop guards ×4' : null);
+    add(['KITE_motor_' + i, 'KITE_motorcap_' + i], o => o.clone().multiplyScalar(30).add(V(0, 28, 0)), i === 1 ? 'Motors ×4' : null);
+    add(['KITE_prop_' + i], o => o.clone().multiplyScalar(30).add(V(0, 84, 0)), i === 2 ? 'Propellers ×4' : null);
+  }
 }
 
+// the swarm: five smaller KITEs sharing the main drone's geometry and materials
+const SWARM = [];
+function makeSwarm() {
+  for (let i = 0; i < 5; i++) {
+    const g = new THREE.Group(), m = kite.model.clone(true);
+    m.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+    m.scale.setScalar(1.25 * .42); g.add(m); scene.add(g);
+    const holders = []; for (let j = 0; j < 4; j++) { const h = m.getObjectByName('KITE_prop_' + j); if (h) holders.push(h); }
+    SWARM.push({ g, holders, ph: i / 5 * Math.PI * 2, last: new THREE.Vector3() });
+  }
+}
+// ribbons in the lineup's track-stripe colours, sweeping through the scene
+const RIB = new THREE.Group(); scene.add(RIB);
+function ribbon(color, offset) {
+  const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push(new THREE.Vector3(-1300 + 2600 * u, Math.sin(u * Math.PI * 2.2) * 90 - 300 + offset, -520 + Math.cos(u * Math.PI * 1.6) * 140)); }   // well behind the main drone
+  const curve = new THREE.CatmullRomCurve3(pts), N = 240, w = 22, pos = [], idx = [];
+  const up = new THREE.Vector3(0, 1, 0), side = new THREE.Vector3(), tan = new THREE.Vector3();
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, p = curve.getPointAt(u); curve.getTangentAt(u, tan);
+    side.crossVectors(tan, up).normalize().applyAxisAngle(tan, Math.sin(u * 9) * .9);   // the ribbon twists as it travels
+    const n = new THREE.Vector3().crossVectors(side, tan);
+    pos.push(p.x + n.x * w, p.y + n.y * w, p.z + n.z * w, p.x - n.x * w, p.y - n.y * w, p.z - n.z * w);
+    if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color, roughness: .45, clearcoat: .6, clearcoatRoughness: .25, side: THREE.DoubleSide }));
+  RIB.add(mesh); return mesh;
+}
+ribbon(0xf6c33b, 58); ribbon(0xe2442b, 0); ribbon(0x6d3b1d, -58);
+
+// scenes: framing of the main drone (screen position, size as a fraction of width, view), explode, swarm and ribbon presence
+const KEYS = [
+  { p: 0,   cx: .5,  cy: .5,  px: .40, el: 16, az: -26, e: 0, sw: 1, rb: 1 },
+  { p: .15, cx: .5,  cy: .5,  px: .40, el: 18, az: -14, e: 0, sw: 1, rb: 1 },
+  { p: .25, cx: .6,  cy: .56, px: .56, el: 22, az: 30,  e: 1, sw: 0, rb: 0 },
+  { p: .41, cx: .6,  cy: .56, px: .56, el: 24, az: 52,  e: 1, sw: 0, rb: 0 },
+  { p: .50, cx: .38, cy: .58, px: .40, el: 30, az: -40, e: 0, sw: 1, rb: 1 },
+  { p: .64, cx: .38, cy: .58, px: .40, el: 26, az: -8,  e: 0, sw: 1, rb: 1 },
+  { p: .74, cx: .66, cy: .6,  px: .34, el: 14, az: 70,  e: 0, sw: 1, rb: .7 },
+  { p: 1,   cx: .62, cy: .52, px: .40, el: 26, az: 200, e: 0, sw: 1, rb: .7 },
+];
+function keyAt(p) {
+  let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
+  const a = KEYS[i], b = KEYS[i + 1], u = ease(clamp((p - a.p) / (b.p - a.p)));
+  const o = {}; for (const k of Object.keys(a)) o[k] = lerp(a[k], b[k], u);
+  return o;
+}
+const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), FWD = new THREE.Vector3(0, 0, -1);
+let last = performance.now();
+const t0 = last;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min((now - last) / 1000, .1); last = now;
-  const t = (now - t0) / 1000;
-  sy += (scrollY - sy) * (1 - Math.exp(-dt * (reduce ? 60 : 6)));
-  const sr = storyEl.getBoundingClientRect(), sTop = sr.top + scrollY, sc0 = sTop + sr.height - H;
-  const p = clamp((sy - sTop) / Math.max(1, sr.height - H));
-  const intro = reduce ? 1 : (K.introAt && now > K.introAt ? easeOut(clamp((now - K.introAt) / 2000)) : 0);
-
-  let st;
-  if (sy > sc0 && shots.length > 1 && slot) {
-    const keys = featureKeys(sc0);
-    let i = 0;
-    while (i < keys.length - 2 && sy > keys[i + 1].s) i++;
-    const A = keys[i], B = keys[i + 1], u = smooth(clamp((sy - A.s) / (B.s - A.s)));
-    const px = lerp(A.px, B.px, u);
-    st = { cx: lerp(A.x, B.x, u), cy: lerp(A.y, B.y, u) - scrollY, d: DRONE_W * H / (px * TAN),
-           el: lerp(A.el, B.el, u), az: lerp(A.az, B.az, u), e: lerp(A.e, B.e, u), b: lerp(A.b, B.b, u), s: 1, arc: 0 };
-  } else st = storyState(p);
-  const fw = clamp((sy - sc0) / (.25 * H));          // 0 inside the story, 1 once it follows the reader
-
-  camera.setViewOffset(W, H, W / 2 - st.cx, H / 2 - st.cy, W, H);
-  camera.updateProjectionMatrix();
-  const d = st.d, el = st.el * Math.PI / 180, az = (st.az + (reduce ? 0 : Math.sin(t * .3) * 5)) * Math.PI / 180;
-  camera.position.set(d * Math.cos(el) * Math.sin(az), d * Math.sin(el), d * Math.cos(el) * Math.cos(az));
-  camera.lookAt(0, 0, 0);
-  camera.updateMatrixWorld();
-
-  // explode, and send the WINGZ board down on its own (featD screen pixels -> model units)
-  const dropLocal = featD * (TAN * d / H) / Math.max(.3, Math.cos(el)) / 1.25;
-  for (const part of parts) for (const x of part.objs) {
-    x.o.position.copy(x.base).addScaledVector(part.off, st.e);
-    if (part.board) { x.o.position.y -= dropLocal * st.b; x.o.scale.setScalar(x.sc * (1 - .4 * st.b)); }
+  const t = (now - t0) / 1000, p = K.p || 0, mob = W <= 900;
+  const k = keyAt(p);
+  const appear = reduce || !K.introAt ? 1 : easeOut(clamp((now - K.introAt) / 1400));
+  let cx = k.cx * W, cy = k.cy * H, px = Math.min(k.px * W, H * k.px * 1.45);
+  if (mob) { cx = W * .5; cy = H * (k.e > .5 ? .5 : .46); px = Math.min(k.px * W * 1.8, H * .4); }
+  // the main drone pops in big, overshooting slightly
+  const pop = reduce ? 1 : 1 + Math.sin(appear * Math.PI) * .08;
+  aim(cx, cy, px * appear * pop, k.el, k.az + (reduce ? 0 : Math.sin(t * .4) * 6));
+  pivot.position.y = reduce ? 0 : Math.sin(t * 2) * 4;
+  pivot.rotation.set(reduce ? 0 : Math.sin(t * 1.2) * .05, 0, reduce ? 0 : Math.sin(t * 1.5) * .06);
+  for (const x of EX) moveUnit(x.u, x.off.x * k.e, x.off.y * k.e, x.off.z * k.e);
+  spinProps(reduce ? 0 : 60 * (1 - clamp(k.e * 2.5)) * appear, dt);
+  // swarm: a figure-of-eight around the main drone, banking into the turns; flies off-stage when not wanted
+  const sw = smooth(k.sw), loop = reduce ? 0 : t * .45;
+  for (const s of SWARM) {
+    const a = loop + s.ph;
+    _v.set(Math.sin(a) * 330, Math.sin(a * 2) * 70 + 30, Math.sin(a * 2) * 160 - 60);
+    _v.x += (1 - sw) * (s.ph < Math.PI ? 1600 : -1600); _v.y += (1 - sw) * 300;
+    s.g.position.copy(_v).multiplyScalar(appear);
+    const vel = _v.clone().sub(s.last); s.last.copy(_v);
+    s.g.rotation.set(-vel.z * .02, 0, -clamp(vel.x * .02, -.6, .6));
+    s.g.visible = sw > .01 && appear > .05;
+    for (const h of s.holders) h.rotation.y += dt * 40;
   }
-  updateWires(st, dropLocal);
-
-  // hover, lift between poses, and lean into the direction of scroll like a real quad
-  const bob = reduce ? 0 : Math.sin(t * 2.1) * 4 + Math.sin(t * 1.03) * 2;
-  tilt += (clamp(K.vel * 1.2, -.25, .25) * (1 - fw) - tilt) * (1 - Math.exp(-dt * 4));
-  // entrance: climbs from below the bottom of the screen toward the camera, turning into place
-  const away = 1 - intro;
-  // cursor: lean toward it and drift a little after it (hero only, eased like a real quad)
-  const ease = 1 - Math.exp(-dt * 3.2);
-  mouse.x += (mouse.tx - mouse.x) * ease; mouse.y += (mouse.ty - mouse.y) * ease;
-  const hw = reduce ? 0 : (1 - st.s) * intro, mx = mouse.x * hw, my = mouse.y * hw;
-  pivot.position.set(mx * 22, -700 * away + 10 * (1 - st.e) + bob + st.arc * 26, 520 * away + my * 22);
-  pivot.rotation.set(reduce ? 0 : Math.sin(t * 1.3) * .03 + tilt - .5 * away + my * .38, .9 * away - mx * .12, reduce ? 0 : Math.sin(t * 1.7) * .04 - tilt * .5 - mx * .38);
-
-  // following the reader: bank toward where it is flying (measured on the page, so a parked drone stays level)
-  const docY = st.cy + scrollY;
-  const vx = (st.cx - prevX) / Math.max(dt, 1e-3), vy = (docY - prevY) / Math.max(dt, 1e-3);
-  prevX = st.cx; prevY = docY;
-  leanX += (clamp(vx / 900, -1, 1) - leanX) * ease;
-  leanY += (clamp(vy / 900, -1, 1) - leanY) * ease;
-  if (fw > 0 && !reduce) {
-    camR.setFromMatrixColumn(camera.matrixWorld, 0);
-    camera.getWorldDirection(camF); camF.y = 0; camF.normalize();
-    pivot.rotateOnWorldAxis(camF, leanX * .4 * fw);
-    pivot.rotateOnWorldAxis(camR, leanY * .3 * fw);
-  }
-
-  // props spin up as it rises, wind down while it is apart
-  const spinRate = reduce ? 0 : 60 * intro * (1 - clamp(st.e * 2.5));
-  spin += dt * spinRate;
-  if (kite) for (const pr of kite.props) {
-    pr.prop.rotation.y = pr.dir * spin;
-    const blur = clamp(spinRate / 60);
-    pr.disc.material.opacity = blur;
-    pr.disc.visible = spinRate > 4;
-    for (const b of pr.blades) {                   // a camera never sees crisp blades at this speed: they melt into the disc
-      b.material.opacity = 1 - blur;
-      b.material.transparent = blur > .01;
-      b.visible = blur < .9;
+  RIB.visible = k.rb > .02;
+  RIB.position.set(reduce ? 0 : Math.sin(t * .25) * 60, (1 - k.rb) * -600, 0);
+  RIB.rotation.y = reduce ? 0 : Math.sin(t * .15) * .12;
+  // part stickers while it is apart
+  const show = mob ? 0 : clamp((k.e - .6) / .4);
+  if (TAGS.length && (show > .01 || TAGS[0].el.style.opacity !== '0')) {
+    kite.model.updateMatrixWorld(true);
+    for (const tg of TAGS) {
+      const c = tg.ex.u.c.clone().add(tg.ex.off.clone().multiplyScalar(k.e));
+      const [sx, sy] = toScreen(c);
+      tg.el.style.opacity = show.toFixed(3);
+      tg.el.style.transform = `translate(${(sx + 16).toFixed(1)}px,${(sy - 18).toFixed(1)}px)`;
     }
-  }
-  const lift = pivot.position.y + 90;
-  const sh = 95 * (1 + clamp(lift / 400) * .3) * (1 + st.e * .3);
-  shadow.scale.set(sh, sh * .9, 1);
-  catcher.visible = fw < 1 && st.e < .5 && intro > .97 && st.el < 70;   // not in the top-down hero (it reads as a ghost there), never while it climbs in
-  shadow.material.opacity = shadowMax * (1 - st.e * .5) * clamp((intro - .75) / .25) * (1 - clamp(lift / 600)) * (1 - fw);
-
-  // part labels (story only)
-  const show = mobile ? 0 : clamp((st.e - .6) / .4) * (1 - fw);
-  if (labTargets.length && (show > .01 || labTargets[0].el.style.opacity !== '0')) {
-    const placed = [];
-    for (const lt of labTargets) {
-      let best = null;
-      for (const o of lt.objs) {
-        tbox.setFromObject(o).getCenter(tmp); tmp.project(camera);
-        const x = (tmp.x * .5 + .5) * W, y = (-tmp.y * .5 + .5) * H;
-        if (!best || (lt.pick === 'right' && x > best.x) || (lt.pick === 'top' && y < best.y)) best = { x, y };
-      }
-      if (!lt.w) lt.w = lt.el.offsetWidth || 120;
-      placed.push({ lt, x: clamp(best.x + 18, 24, W - lt.w - 12), y: best.y - 14 });
-    }
-    placed.sort((a, b) => a.y - b.y);
-    for (let i = 1; i < placed.length; i++) {
-      const a = placed[i - 1], b = placed[i];
-      if (Math.abs(b.y - a.y) < 34 && b.x < a.x + a.lt.w + 10 && a.x < b.x + b.lt.w + 10) b.y = a.y + 34;
-    }
-    for (const q of placed) { q.lt.el.style.transform = `translate(${q.x}px,${q.y}px)`; q.lt.el.style.opacity = show.toFixed(3); }
   }
   renderer.render(scene, camera);
 }
-
-resize();
 loadModel().then(k => {
   kite = k;
+  k.wires.group.visible = false;
+  setupExplode();
   k.model.scale.setScalar(1.25);
   pivot.add(k.model);
-  pivot.updateMatrixWorld(true);
-  buildExplode(k.model);
-  resize();
-  pivot.position.set(0, -700, 520);
+  makeSwarm();
   applyTheme();
+  scene.environmentIntensity = Math.max(scene.environmentIntensity, .6);
   renderer.compile(scene, camera);
   canvas.classList.add('on');
-  document.documentElement.classList.remove('show-poster');
   K.ready = true;
   requestAnimationFrame(frame);
-}).catch(e => { console.error(e); K.failed = true; document.documentElement.classList.add('show-poster'); });
-</script>
-<script>
-/* Floating buy bar: shows once the story is behind the reader, steps aside near the price, the form and the footer. */
-(function () {
-  const bar = document.getElementById('buybar'), story = document.getElementById('story'), link = bar.querySelector('a');
-  const near = new Set();
-  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); update(); }, { threshold: .1 });
-  ['price', 'enquiry'].forEach(id => io.observe(document.getElementById(id))); io.observe(document.querySelector('footer'));
-  function update() {
-    const on = story.getBoundingClientRect().bottom < innerHeight * .5 && !near.size;
-    bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); link.tabIndex = on ? 0 : -1;
-  }
-  addEventListener('scroll', update, { passive: true }); update();
-})();
+}).catch(e => { console.error(e); K.failed = true; });
+
 </script>
 </body>
 </html>
