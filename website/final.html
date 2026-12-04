@@ -684,6 +684,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 })();
 </script>
 
+<script src="wingz_tex.js" defer></script>   <!-- WINGZ board top texture; runs before the module below -->
 <script type="module">
 /* ======================================================================
    3D KITE: physically based materials, studio reflections, spinning
@@ -986,15 +987,22 @@ async function loadModel() {
   const tex = (c) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
   const printNormal = tex(nc), printRough = tex(rc);
   model.updateMatrixWorld(true);
-  const printed = (name, opts) => {
+  const printed = (name, opts, top = false) => {
     const node = model.getObjectByName(name); if (!node) return;
     node.traverse(mesh => {
       if (!mesh.isMesh) return;
-      const g = mesh.geometry, pos = g.attributes.position, uv = new Float32Array(pos.count * 2), v3 = new THREE.Vector3();
+      const g = mesh.geometry, pos = g.attributes.position, nrm = g.attributes.normal, uv = new Float32Array(pos.count * 2), v3 = new THREE.Vector3(), n3 = new THREE.Vector3();
+      const nm = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
       for (let i = 0; i < pos.count; i++) {
         v3.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);   // model is still unscaled here, so this is model space
-        uv[i * 2] = (v3.x * .8 + v3.z * .6) / (LAYERS * MM);
-        uv[i * 2 + 1] = v3.y / (LAYERS * MM);
+        const flat = top && nrm && Math.abs(n3.fromBufferAttribute(nrm, i).applyMatrix3(nm).normalize().y) > .55;
+        if (flat) {   // top skin: the printer rasters it in diagonal lines ~0.45 mm apart, which is what catches the light
+          uv[i * 2] = (v3.x * .707 + v3.z * .707) / (LAYERS * MM);
+          uv[i * 2 + 1] = (v3.x * .707 - v3.z * .707) / (LAYERS * .45);
+        } else {
+          uv[i * 2] = (v3.x * .8 + v3.z * .6) / (LAYERS * MM);
+          uv[i * 2 + 1] = v3.y / (LAYERS * MM);
+        }
       }
       g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
       const m = mesh.material.clone();
@@ -1003,10 +1011,81 @@ async function loadModel() {
     });
   };
   // canopy: double-sided so CAD hairline seams show orange, not the board; its top is fully exposed so the AO bake is skipped
-  printed('KITE_canopy', { vertexColors: false, side: THREE.DoubleSide, normalScale: new THREE.Vector2(1.1, 1.1), roughness: 1.05 });
+  printed('KITE_canopy', { vertexColors: false, side: THREE.DoubleSide, normalScale: new THREE.Vector2(.85, .85), roughness: .6, specularIntensity: .8, sheen: .35, sheenRoughness: .5, clearcoat: .4, clearcoatRoughness: .3 }, true);   // a thin satin coat: its big flat facets pick up the studio light as a soft sheen   // top skin rastered, sides layered; a touch more sheen so it glints like the guards
+  /* Canopy shine. Its facets are big and flat and the lens is long, so a facet reflects one tone edge to edge.
+     A studio photo shows a soft light streak sliding across such faces: this adds one, strongest on facets
+     turned toward the key light, riding on the print lines (it uses the bumped normal) and moving as the drone turns. */
+  const addShine = (name, amt, sharp) => {
+    const node = model.getObjectByName(name);
+    if (node) {
+      const box = new THREE.Box3().setFromObject(node), c = box.getCenter(new THREE.Vector3()), hs = box.getSize(new THREE.Vector3()).multiplyScalar(.5);
+      node.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        const pos = mesh.geometry.attributes.position, cp = new Float32Array(pos.count * 3), v = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld).sub(c).divide(hs);
+          cp[i * 3] = v.x; cp[i * 3 + 1] = v.y; cp[i * 3 + 2] = v.z;
+        }
+        mesh.geometry.setAttribute('cpos', new THREE.BufferAttribute(cp, 3));
+        const m = mesh.material;
+        m.customProgramCacheKey = () => 'shine-' + amt + '-' + sharp;
+        m.onBeforeCompile = sh => {
+          sh.vertexShader = sh.vertexShader
+            .replace('#include <common>', '#include <common>\nattribute vec3 cpos;\nvarying vec3 vCpos;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCpos = cpos;');
+          sh.fragmentShader = sh.fragmentShader
+            .replace('#include <common>', '#include <common>\nvarying vec3 vCpos;')
+            .replace('#include <opaque_fragment>', `{
+              vec3 Vd = normalize(vViewPosition), Rf = reflect(-Vd, normal);
+              float face = .2 + .8 * smoothstep(-.1, .75, dot(Rf, normalize(vec3(-.35, .75, .55))));
+              float t = dot(vCpos, vec3(.6, .25, -.75)) + Rf.x * 1.1 - Rf.y * .4;
+              float band = exp(-t * t * ${sharp.toFixed(1)}) + .45 * exp(-(t - .55) * (t - .55) * ${(sharp * 4.4).toFixed(1)});
+              outgoingLight += vec3(1., .94, .86) * band * face * ${amt.toFixed(2)};
+            }
+            #include <opaque_fragment>`);
+        };
+        m.needsUpdate = true;
+      });
+    }
+  };
   printed('KITE_frame', { normalScale: new THREE.Vector2(.8, .8), roughness: 1.1 });
   printed('KITE_mount', { normalScale: new THREE.Vector2(.8, .8), roughness: 1.1 });
   for (let i = 0; i < 4; i++) printed('KITE_guard' + i, { normalScale: new THREE.Vector2(.8, .8), roughness: 1.05 });
+  // after printed(), which swaps in the materials the shine hooks into
+  addShine('KITE_canopy', .6, 16);   // big flat facets: a broad studio streak
+  addShine('KITE_frame', .3, 22);    // black nylon: a lighter, tighter glint, or it would turn grey
+  addShine('KITE_mount', .3, 22);
+  for (let i = 0; i < 4; i++) addShine('KITE_guard' + i, .38, 20);
+
+  /* WINGZ board top: the real board, from the product photo (wingz_tex.js), mapped from above onto the CAD slab.
+     Lined up against the CAD outline: corner hooks, mounting holes, headers, LED grid and USB all coincide.
+     The CAD parts (LEDs, headers, connector, USB) still sit on top in 3D. */
+  {
+    const node = model.getObjectByName('KITE_pcb_board');
+    if (node) {
+      let map = null;
+      if (window.WINGZ_TEX) {
+        const img = new Image(); map = new THREE.Texture(img);
+        map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        img.onload = () => { map.needsUpdate = true; };
+        img.src = window.WINGZ_TEX;
+      }
+      const box = new THREE.Box3().setFromObject(node), mn = box.min, sz = box.getSize(new THREE.Vector3());
+      node.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        const pos = mesh.geometry.attributes.position, uv = new Float32Array(pos.count * 2), v = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+          uv[i * 2] = (v.x - mn.x) / sz.x; uv[i * 2 + 1] = 1 - (v.z - mn.z) / sz.z;   // image top = the connector end, as in the photo
+        }
+        mesh.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        mesh.material = mesh.material.clone();
+        if (map) Object.assign(mesh.material, { color: new THREE.Color(0xffffff), map, vertexColors: false });
+        Object.assign(mesh.material, { roughness: .5, clearcoat: .7, clearcoatRoughness: .16 });   // glossy solder mask
+      });
+      addShine('KITE_pcb_board', .22, 18);   // and the same studio glint as the printed parts
+    }
+  }
 
   // the 1S 1200 mAh pack, sitting in the battery mount
   const label = (() => {
@@ -1246,7 +1325,8 @@ function dimension(alpha) {
 
 const tmp = new THREE.Vector3(), tbox = new THREE.Box3();
 const storyEl = document.getElementById('story');
-let last = performance.now(), tilt = 0, sy = scrollY, idle = false;
+let last = performance.now(), tilt = 0, sy = scrollY, idle = false, glide = null;
+const catmull = (p0, p1, p2, p3, t) => .5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
 
 /* After the tour the drone follows the reader through "Three ways to learn", as on the
    first home page: it hovers over the robots picture and drops its WINGZ board into it,
@@ -1283,8 +1363,8 @@ function featureKeys(sc0) {
   add(s1 + .32 * H, inX, inY, small, 1, 0);           // the rest follows it in (position and b move together, so the board holds still)
   add(s1 + .38 * H, inX, inY, small, 0, 0);           // back together, out of sight
   const o1 = s1 + .38 * H;
-  add(lerp(o1, s2, .35), n1.left + small * .35, n1.bottom + small * .7, small, 0, 0);          // out under the caption card
-  add(lerp(o1, s2, .72), b.left + small * .15, lerp(b.top, b.y, .7), small, 0, 0);              // round to the simulator's left edge
+  add(lerp(o1, s2, .18), n1.left + small * .35, n1.bottom + small * .7, small, 0, 0);          // out under the caption card
+  add(lerp(o1, s2, .86), b.left + small * .15, lerp(b.top, b.y, .7), small, 0, 0);              // round to the simulator's left edge
   add(s2, b.x, b.y, small, 0, 0);                     // into the simulator
   add(s2 + .08 * H, b.x, b.y, small, 0, 0);
   add(lerp(s2 + .08 * H, s3, .45), n2.x, n2.bottom + small * .6, small * .9, 0, 0);             // out under its caption
@@ -1313,11 +1393,21 @@ function frame(now) {
   if (keys && sy > sc0) {   // following the reader through the pictures
     let i = 0;
     while (i < keys.length - 2 && sy > keys[i + 1].s) i++;
-    const A = keys[i], B = keys[i + 1], u = smooth(clamp((sy - A.s) / (B.s - A.s)));
-    Object.assign(k, { cx: lerp(A.x, B.x, u), cy: lerp(A.y, B.y, u) - sy, px: lerp(A.px, B.px, u), el: lerp(A.el, B.el, u), az: lerp(A.az, B.az, u), e: lerp(A.e, B.e, u), b: lerp(A.b, B.b, u) });
-    k.cy -= scrollY - sy;   // glued to the page as it actually sits, not the smoothed scroll
+    const A = keys[i], B = keys[i + 1], ul = clamp((sy - A.s) / (B.s - A.s)), u = smooth(ul);
+    // one continuous curve through the waypoints (no stop at each), except while the board slides
+    // into the picture, where the drone and the board offset must move in lockstep
+    let x = lerp(A.x, B.x, u), y = lerp(A.y, B.y, u);
+    if (A.b === B.b) {
+      const P0 = keys[i - 1] || A, P3 = keys[i + 2] || B;
+      x = catmull(P0.x, A.x, B.x, P3.x, ul); y = catmull(P0.y, A.y, B.y, P3.y, ul);
+    }
+    const tg = { x, y, px: lerp(A.px, B.px, u), el: lerp(A.el, B.el, u), az: lerp(A.az, B.az, u), e: lerp(A.e, B.e, u), b: lerp(A.b, B.b, u) };
+    // it glides after that point rather than being locked to the scroll, so a quick flick of the wheel reads as flight
+    if (!glide) glide = { ...tg };
+    else { const g = 1 - Math.exp(-dt * (reduce ? 60 : 3.2)); for (const q in tg) glide[q] += (tg[q] - glide[q]) * g; }
+    Object.assign(k, { cx: glide.x, cy: glide.y - scrollY, px: glide.px, el: glide.el, az: glide.az, e: glide.e, b: glide.b });
     k.spin = 1 - clamp(k.e * 2.5);   // props wind down while it is apart
-  }
+  } else glide = null;   // back in the tour: start fresh next time
   const fw = clamp((sy - sc0) / (.25 * H));   // 0 in the tour, 1 once it follows the reader
   const heroW = 1 - smooth(clamp(p / .1));
   // entrance: out of the diamond dot of the loader's i (the canopy matches it), a hop up, then over to its place, levelling as it goes
